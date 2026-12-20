@@ -12,8 +12,11 @@ test('production index starts separately from the complete fixture', () => {
   const fixture = loadCourse('tests/fixtures')
   assert.equal(fixture.topics[0]?.blocks[2]?.refs.length, 2)
   assert.equal(fixture.glossary.length, 2)
-  assert.equal(loadCourse('.').schemaVersion, 1)
-  assert.equal(loadCourse('.').glossary.length, 0)
+  const prod = loadCourse('.')
+  assert.equal(prod.schemaVersion, 1)
+  assert.equal(prod.glossary.length, 19)
+  assert.equal(prod.topics.length, 5)
+  assert.equal(prod.exercises.length, 20)
 })
 
 test('modular walk stops on first return', () => {

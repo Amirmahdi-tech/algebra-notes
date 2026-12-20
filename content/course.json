@@ -1,6 +1,1288 @@
 {
   "schemaVersion": 1,
-  "glossary": [],
-  "topics": [],
-  "exercises": []
+  "glossary": [
+    {
+      "id": "g-group",
+      "term": "گروه $(G, *)$",
+      "summary": "مجموعهٔ ناتهی $G$ همراه با یک عمل دوتایی شرکت‌پذیر، دارای عضو همانی $e$ و وجود وارون $a^{-1}$ برای هر $a \\in G$.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-subgroup",
+      "term": "زیرگروه $H \\le G$",
+      "summary": "زیرمجموعهٔ ناتهی $H \\subseteq G$ که تحت عمل گروه بسته باشد و وارون هر عضوش را نیز شامل شود (معادل: $\\forall a, b \\in H : ab^{-1} \\in H$).",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-abelian",
+      "term": "گروه آبلی (تعویض‌پذیر)",
+      "summary": "گروهی که برای همهٔ اعضای $a, b \\in G$ خاصیت جابه‌جایی $ab = ba$ برقرار باشد.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-element-order",
+      "term": "مرتبهٔ عضو $o(g)$",
+      "summary": "کوچک‌ترین عدد صحیح مثبت $n$ به‌طوری‌که $g^n = e$ (یا $ng = 0$ در نماد جمعی)؛ در صورت نبود چنین $n$، مرتبه نامتناهی است. همچنین $o(g) = |\\langle g \\rangle|$.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-division-alg",
+      "term": "الگوریتم تقسیم",
+      "summary": "برای هر $m \\in \\mathbb{Z}$ و $t > 0$، اعداد صحیح یکتای $q, r$ وجود دارند به‌طوری‌که $m = tq + r$ و $0 \\le r < t$.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-equivalence",
+      "term": "رابطهٔ هم‌ارزی و افراز",
+      "summary": "رابطهٔ دوتایی که بازتابی، تقارنی و تعدی باشد. رده‌های هم‌ارزی آن مجموعه را به بخش‌های غیرتهی و دو‌به‌دو جدا افراز می‌کنند.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-euler-phi",
+      "term": "تابع فی اویلر $\\varphi(n)$",
+      "summary": "تعداد اعداد صحیح $1 \\le k \\le n$ که نسبت به $n$ اول‌اند ($\\gcd(k, n) = 1$). برابر تعداد مولدهای $\\mathbb{Z}_n$ و مرتبهٔ $U_n$ است.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-v4",
+      "term": "۴-گروه کلاین $V_4$",
+      "summary": "کوچک‌ترین گروه آبلی غیردوری (مرتبهٔ ۴) که در آن هر عضو غیرهمانی مرتبهٔ ۲ دارد: $V_4 \\cong \\mathbb{Z}_2 \\times \\mathbb{Z}_2$.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-sn-an",
+      "term": "گروه متقارن $S_n$ و متناوب $A_n$",
+      "summary": "$S_n$ گروه تمام جایگشت‌های $n$ عضو (مرتبهٔ $n!$) و $A_n$ زیرگروه جایگشت‌های زوج آن (برای $n \\ge 2$ با مرتبهٔ $n!/2$ و اندیس ۲) است. $S_3 \\cong D_3$ تقارن‌های مثلث است.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-cyclic",
+      "term": "گروه دوری $G = \\langle g \\rangle$",
+      "summary": "گروهی که تمام اعضای آن توان‌های صحیح یک تک‌عضو مولد $g$ باشند ($\\{g^n \\mid n \\in \\mathbb{Z}\\}$).",
+      "sourceBlockId": "t1-cyclic-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-cyclic-subgroups",
+      "term": "زیرگروه‌های گروه دوری",
+      "summary": "هر زیرگروه یک گروه دوری، خودش دوری است؛ و در گروه دوری متناهی از مرتبهٔ $n$، برای هر $d \\mid n$ یکتا زیرگروهی از مرتبهٔ $d$ وجود دارد.",
+      "sourceBlockId": "t1-subgroup-cyclic-thm",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-isomorphism",
+      "term": "یکریختی $G_1 \\cong G_2$",
+      "summary": "نگاشت یک‌به‌یک و پوشای $\\varphi : G_1 \\to G_2$ که عمل گروه را حفظ کند: $\\varphi(ab) = \\varphi(a)\\varphi(b)$. خواص ساختاری (مرتبه، آبلی بودن، دوری بودن) را حفظ می‌کند.",
+      "sourceBlockId": "t2-iso-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-automorphism",
+      "term": "خودریختی $\\operatorname{Aut}(G)$",
+      "summary": "یکریختی از گروه $G$ به روی خودش. با ترکیب توابع گروه می‌سازد و $|\\operatorname{Aut}(\\mathbb{Z}_n)| = \\varphi(n)$ است.",
+      "sourceBlockId": "t2-aut-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-ext-direct-product",
+      "term": "حاصل‌ضرب مستقیم خارجی",
+      "summary": "ضرب دکارتی $G_1 \\times \\dots \\times G_n$ با عمل مؤلفه‌به‌مؤلفه. مرتبهٔ $(g_1, \\dots, g_n)$ برابر $\\operatorname{lcm}(o(g_1), \\dots, o(g_n))$ است و $\\mathbb{Z}_m \\times \\mathbb{Z}_n \\cong \\mathbb{Z}_{mn} \\iff \\gcd(m, n) = 1$.",
+      "sourceBlockId": "t3-ext-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-int-direct-product",
+      "term": "حاصل‌ضرب مستقیم داخلی",
+      "summary": "تجزیهٔ $G$ به $H, K \\le G$ با سه شرط: $G = HK$، $H \\cap K = \\{e\\}$ و $hk = kh$ (معادل نرمال بودن هر دو و اشتراک بدیهی).",
+      "sourceBlockId": "t3-int-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-coset",
+      "term": "هم‌ردهٔ چپ و راست ($gH$, $Hg$)",
+      "summary": "رده‌های هم‌ارزی همنهشتی به پیمانهٔ $H$. همه هم‌اندازه با $|H|$ هستند و گروه را افراز می‌کنند؛ تعداد هم‌رده‌های چپ و راست همیشه برابر است.",
+      "sourceBlockId": "t4-coset-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-index-lagrange",
+      "term": "اندیس $[G:H]$ و قضیهٔ لاگرانژ",
+      "summary": "تعداد هم‌رده‌های متمایز $H$ در $G$. در گروه متناهی، $|G| = [G:H]|H|$ پس $|H| \\mid |G|$ و $o(g) \\mid |G|$ و $g^{|G|} = e$.",
+      "sourceBlockId": "t4-lagrange-thm",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-normal",
+      "term": "زیرگروه نرمال $H \\trianglelefteq G$",
+      "summary": "زیرگروهی که $\\forall a \\in G : aH = Ha$ (معادل: $a^{-1}Ha = H$ یا $a^{-1}Ha \\subseteq H$). شرط لازم و کافی برای خوش‌تعریفی عمل روی $G/H$ است.",
+      "sourceBlockId": "t5-normal-def",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "g-quotient",
+      "term": "گروه خارج‌قسمتی $G/N$",
+      "summary": "مجموعهٔ هم‌رده‌های $N \\trianglelefteq G$ با عمل خوش‌تعریف $(aN)(bN) = (ab)N$، همانی $eN = N$ و وارون $(aN)^{-1} = a^{-1}N$.",
+      "sourceBlockId": "t5-quotient-def",
+      "review": "approved",
+      "visibility": "public"
+    }
+  ],
+  "topics": [
+    {
+      "id": "cyclic-groups",
+      "title": "۱. گروه‌های دوری",
+      "blocks": [
+        {
+          "id": "t1-cyclic-def",
+          "title": "تعریف گروه دوری",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 1, "printedPage": null, "region": "بالای صفحه، تعریف گروه دوری" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-def.md",
+          "requires": [],
+          "relatedIds": [],
+          "reminderId": "g-cyclic"
+        },
+        {
+          "id": "t1-cyclic-def-corr",
+          "title": "اصلاح لغزش‌های نوشتاری صفحهٔ ۱",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-def-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t1-cyclic-def"
+        },
+        {
+          "id": "t1-cyclic-def-books",
+          "title": "مقایسه با مالک و هرشتاین: تعریف گروه دوری",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 73, "printedPage": 154, "region": "بخش ۴۰۲، تعریف ۱۰۲۰۴" },
+            { "sourceId": "herstein", "pdfPage": 71, "printedPage": 62, "region": "مثال ۹ و تعریف زیرگروه دوری" },
+            { "sourceId": "herstein", "pdfPage": 74, "printedPage": 65, "region": "تعریف گروه دوری و مسائل ۱۲ و ۱۳" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-def-books.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t1-cyclic-def"
+        },
+        {
+          "id": "t1-cyclic-abelian-thm",
+          "title": "قضیه: هر گروه دوری آبلی است",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 1, "printedPage": null, "region": "بالا، قضیه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-abelian-thm.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t1-cyclic-abelian-proof",
+          "title": "برهان آبلی بودن گروه دوری",
+          "kind": "proof",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 1, "printedPage": null, "region": "بالا تا میانه، برهان" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-abelian-proof.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "forBlockId": "t1-cyclic-abelian-thm"
+        },
+        {
+          "id": "t1-cyclic-abelian-malik",
+          "title": "مالک و مثال نقض عکس قضیه (۴-گروه کلاین)",
+          "kind": "counterexample",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 73, "printedPage": 154, "region": "اثبات تعویض‌پذیری و مثال ۲۰۲۰۴" },
+            { "sourceId": "malik", "pdfPage": 74, "printedPage": 155, "region": "مثال ۴۰۲۰۴، جدول ۴-گروه کلاین" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-cyclic-abelian-malik.md",
+          "requires": ["t1-cyclic-abelian-thm"],
+          "relatedIds": [],
+          "forBlockId": "t1-cyclic-abelian-thm"
+        },
+        {
+          "id": "t1-order-criterion-q-ex",
+          "title": "معیار مرتبه و دوری نبودن (Q, +)",
+          "kind": "example",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 1, "printedPage": null, "region": "میانه تا پایین، یادآوری، نتیجه، سوال و حل" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-order-criterion-q-ex.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t1-q-not-cyclic-exp",
+          "title": "تکمیل گام‌های فرض خلف و حالت m = 0",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-q-not-cyclic-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t1-order-criterion-q-ex"
+        },
+        {
+          "id": "t1-countability-generators",
+          "title": "شمارایی، مرتبهٔ توان‌ها و مولدهای گروه دوری",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 2, "printedPage": null, "region": "کل صفحه" },
+            { "sourceId": "notes", "pdfPage": 3, "printedPage": null, "region": "بالا و میانه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-countability-generators.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t1-generators-exp",
+          "title": "تکمیل شرط‌های کران k، نامتناهی بودن و مولد بودن وارون",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-generators-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t1-countability-generators"
+        },
+        {
+          "id": "t1-fig-modular-walk",
+          "title": "شکل تعاملی: ساعت پیمانه‌ای Z_8 و مولدها",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-fig-modular-walk.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "forBlockId": "t1-countability-generators",
+          "figure": { "type": "modular-walk", "modulus": 8, "steps": [1, 2, 3, 4] }
+        },
+        {
+          "id": "t1-subgroup-cyclic-thm",
+          "title": "قضیه: هر زیرگروه گروه دوری، دوری است",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 3, "printedPage": null, "region": "پایین میانه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-subgroup-cyclic-thm.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "reminderId": "g-cyclic-subgroups"
+        },
+        {
+          "id": "t1-subgroup-cyclic-proof",
+          "title": "برهان خوش‌ترتیبی دوری بودن زیرگروه و تمرین کلاس",
+          "kind": "proof",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 3, "printedPage": null, "region": "پایین صفحه، آغاز برهان" },
+            { "sourceId": "notes", "pdfPage": 4, "printedPage": null, "region": "بالا و میانه، ادامهٔ برهان و تمرین" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-subgroup-cyclic-proof.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "forBlockId": "t1-subgroup-cyclic-thm"
+        },
+        {
+          "id": "t1-subgroup-cyclic-corr",
+          "title": "اصلاح m = tq + r و دلیل خط‌زدن باقی‌مانده‌ها",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-subgroup-cyclic-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t1-subgroup-cyclic-proof"
+        },
+        {
+          "id": "t1-subgroup-cyclic-malik",
+          "title": "مالک: زیرگروه‌های گروه دوری و یکتایی زیرگروه از مرتبهٔ d",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 75, "printedPage": 156, "region": "قضیهٔ ۸۰۲۰۴ و نتیجهٔ ۹۰۲۰۴" },
+            { "sourceId": "malik", "pdfPage": 76, "printedPage": 157, "region": "قضیهٔ ۱۰۰۲۰۴ و اثبات وجود و یکتایی" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-subgroup-cyclic-malik.md",
+          "requires": ["t1-subgroup-cyclic-thm"],
+          "relatedIds": [],
+          "forBlockId": "t1-subgroup-cyclic-thm"
+        },
+        {
+          "id": "t1-fig-subgroup-lattice",
+          "title": "شکل تعاملی: لاتیس زیرگروه‌های Z_18",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-fig-subgroup-lattice.md",
+          "requires": ["t1-subgroup-cyclic-thm"],
+          "relatedIds": [],
+          "forBlockId": "t1-subgroup-cyclic-thm",
+          "figure": { "type": "subgroup-lattice", "modulus": 18 }
+        }
+      ]
+    },
+    {
+      "id": "isomorphism-automorphism",
+      "title": "۲. یکریختی و خودریختی گروه‌ها",
+      "blocks": [
+        {
+          "id": "t2-iso-def",
+          "title": "تعریف یکریختی و مفهوم یکی بودن دو گروه",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 4, "printedPage": null, "region": "پایین صفحه، آغاز تعریف و دو جدول" },
+            { "sourceId": "notes", "pdfPage": 5, "printedPage": null, "region": "بالا، ادامهٔ تعریف و نمودار جابه‌جایی" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-def.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "reminderId": "g-isomorphism"
+        },
+        {
+          "id": "t2-iso-books",
+          "title": "مقایسه با هرشتاین و مالک: همریختی و یکریختی",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "herstein", "pdfPage": 88, "printedPage": 79, "region": "بخش ۵، تعریف همریختی" },
+            { "sourceId": "malik", "pdfPage": 110, "printedPage": 194, "region": "تعریف ۱۳۰۱۰۵، یکریختی" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-books.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-iso-def"
+        },
+        {
+          "id": "t2-fig-cayley-iso",
+          "title": "شکل تعاملی: تطبیق دو جدول کیلی هم‌مرتبه",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-fig-cayley-iso.md",
+          "requires": ["t2-iso-def"],
+          "relatedIds": [],
+          "forBlockId": "t2-iso-def",
+          "figure": { "type": "cayley-isomorphism", "leftLabel": "Z_2", "rightLabel": "<a | a^2 = e>", "order": 2 }
+        },
+        {
+          "id": "t2-zn-iso-example",
+          "title": "مثال یکریختی Z_n با گروه دوری مرتبهٔ n",
+          "kind": "example",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 5, "printedPage": null, "region": "میانه تا پایین، اثبات خوش‌تعریفی، ۱-۱ و همریختی" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-zn-iso-example.md",
+          "requires": ["t2-iso-def", "t1-countability-generators"],
+          "relatedIds": []
+        },
+        {
+          "id": "t2-zn-iso-corr",
+          "title": "اصلاح نمادهای صفحهٔ ۵ و تکمیل اثبات پوشایی",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-zn-iso-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-zn-iso-example"
+        },
+        {
+          "id": "t2-iso-invariants-thm",
+          "title": "قضایای وارون و خواص ناوردای یکریختی + مثال‌ها",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 6, "printedPage": null, "region": "قضیهٔ وارون و صورت سه خاصیت مهم" },
+            { "sourceId": "notes", "pdfPage": 8, "printedPage": null, "region": "مثال‌ها و قضیهٔ حفظ دوری بودن" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-invariants-thm.md",
+          "requires": ["t2-iso-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t2-iso-invariants-proof",
+          "title": "برهان خواص ناوردای یکریختی (صفحات ۶ تا ۸)",
+          "kind": "proof",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 6, "printedPage": null, "region": "برهان یکریختی وارون" },
+            { "sourceId": "notes", "pdfPage": 7, "printedPage": null, "region": "برهان بخش‌های ۱، ۲ و ۳" },
+            { "sourceId": "notes", "pdfPage": 8, "printedPage": null, "region": "برهان حفظ دوری بودن" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-invariants-proof.md",
+          "requires": ["t2-iso-def"],
+          "relatedIds": [],
+          "forBlockId": "t2-iso-invariants-thm"
+        },
+        {
+          "id": "t2-iso-invariants-exp",
+          "title": "تکمیل حالت نامتناهی، n ≤ 0 و دلیل عدم یکریختی مثال‌ها",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-invariants-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-iso-invariants-thm"
+        },
+        {
+          "id": "t2-iso-invariants-malik",
+          "title": "مالک: خواص همریختی و یکریختی (۲۰۱۰۵ و ۱۴۰۱۰۵)",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 106, "printedPage": 190, "region": "قضیهٔ ۲۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 111, "printedPage": 195, "region": "قضیهٔ ۱۴۰۱۰۵" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-iso-invariants-malik.md",
+          "requires": ["t2-iso-invariants-thm"],
+          "relatedIds": [],
+          "forBlockId": "t2-iso-invariants-thm"
+        },
+        {
+          "id": "t2-aut-def",
+          "title": "خودریختی و محاسبهٔ گروه Aut(Z_n)",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 8, "printedPage": null, "region": "پایین صفحه، تعریف و مثال" },
+            { "sourceId": "notes", "pdfPage": 9, "printedPage": null, "region": "کل صفحه، گروه Aut(G)، مثال Z_8 و تمرین" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-aut-def.md",
+          "requires": ["t2-iso-invariants-thm"],
+          "relatedIds": [],
+          "reminderId": "g-automorphism"
+        },
+        {
+          "id": "t2-aut-corr",
+          "title": "اصلاح Z_n به Z_8 و نتیجهٔ Aut(Z_8) ≅ V_4",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-aut-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-aut-def"
+        }
+      ]
+    },
+    {
+      "id": "direct-products",
+      "title": "۳. حاصل‌ضرب مستقیم خارجی و داخلی",
+      "blocks": [
+        {
+          "id": "t3-ext-def",
+          "title": "تعریف و قضایای پایهٔ حاصل‌ضرب مستقیم خارجی",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 10, "printedPage": null, "region": "بالا تا میانه، تعریف و سه قضیه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-ext-def.md",
+          "requires": ["t2-iso-def"],
+          "relatedIds": [],
+          "reminderId": "g-ext-direct-product"
+        },
+        {
+          "id": "t3-ext-order-proof",
+          "title": "برهان مرتبهٔ عضو در حاصل‌ضرب مستقیم (ک.م.م)",
+          "kind": "proof",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 10, "printedPage": null, "region": "پایین صفحه، آغاز برهان" },
+            { "sourceId": "notes", "pdfPage": 11, "printedPage": null, "region": "بالای صفحه، ادامهٔ برهان" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-ext-order-proof.md",
+          "requires": ["t3-ext-def"],
+          "relatedIds": [],
+          "forBlockId": "t3-ext-def"
+        },
+        {
+          "id": "t3-zn-zm-thm",
+          "title": "قضیه: چه زمانی Z_n × Z_m دوری است؟",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 11, "printedPage": null, "region": "میانه تا پایین، مثال‌ها، قضیه و تمرین تجزیه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-zn-zm-thm.md",
+          "requires": ["t3-ext-def", "t1-countability-generators"],
+          "relatedIds": []
+        },
+        {
+          "id": "t3-zn-zm-exp",
+          "title": "تکمیل گام پایانی برهان عکس و شهود متباین بودن",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-zn-zm-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t3-zn-zm-thm"
+        },
+        {
+          "id": "t3-fig-torus",
+          "title": "شکل تعاملی سه‌بعدی: چنبرهٔ Z_2 × Z_3",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-fig-torus.md",
+          "requires": ["t3-zn-zm-thm"],
+          "relatedIds": [],
+          "forBlockId": "t3-zn-zm-thm",
+          "figure": { "type": "direct-product-torus", "m": 2, "n": 3, "startStep": [1, 1] }
+        },
+        {
+          "id": "t3-int-def",
+          "title": "حاصل‌ضرب مستقیم داخلی و شرط هم‌ارزی",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 12, "printedPage": null, "region": "مثال Z_6، تعریف و صورت قضیه" },
+            { "sourceId": "notes", "pdfPage": 13, "printedPage": null, "region": "ادعای G_1 × G_2" },
+            { "sourceId": "notes", "pdfPage": 14, "printedPage": null, "region": "مقایسهٔ نماد ضرب و جمع مستقیم" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-int-def.md",
+          "requires": ["t3-ext-def"],
+          "relatedIds": [],
+          "reminderId": "g-int-direct-product"
+        },
+        {
+          "id": "t3-int-proof",
+          "title": "برهان‌های حاصل‌ضرب مستقیم داخلی (صفحات ۱۲ تا ۱۴)",
+          "kind": "proof",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 12, "printedPage": null, "region": "آغاز برهان" },
+            { "sourceId": "notes", "pdfPage": 13, "printedPage": null, "region": "ادامهٔ برهان و آغاز بخش G_1 × G_2" },
+            { "sourceId": "notes", "pdfPage": 14, "printedPage": null, "region": "تکمیل بخش G_1 × G_2" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-int-proof.md",
+          "requires": ["t3-int-def"],
+          "relatedIds": [],
+          "forBlockId": "t3-int-def"
+        },
+        {
+          "id": "t3-int-books",
+          "title": "مقایسه با هرشتاین (لم جابه‌جاگر) و مالک (بخش ۶۰۱)",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "herstein", "pdfPage": 121, "printedPage": 112, "region": "بخش ۹، حاصل‌ضرب مستقیم خارجی" },
+            { "sourceId": "herstein", "pdfPage": 122, "printedPage": 113, "region": "تعریف داخلی و لم ۲.۹.۲" },
+            { "sourceId": "malik", "pdfPage": 153, "printedPage": null, "region": "بخش ۶۰۱، آغاز فصل" },
+            { "sourceId": "malik", "pdfPage": 156, "printedPage": 242, "region": "قضیهٔ ۴۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 157, "printedPage": 243, "region": "قضیهٔ ۵۰۱۰۶" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-int-books.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t3-int-def"
+        },
+        {
+          "id": "t3-noncyclic-sum-thm",
+          "title": "دوری نبودن Z ⊕ Z_n و Z ⊕ Z",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 14, "printedPage": null, "region": "پایین صفحه، قضیه و برهان بخش اول" },
+            { "sourceId": "notes", "pdfPage": 15, "printedPage": null, "region": "بالای صفحه، برهان Z ⊕ Z" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-noncyclic-sum-thm.md",
+          "requires": ["t3-int-def"],
+          "relatedIds": []
+        }
+      ]
+    },
+    {
+      "id": "cosets-lagrange",
+      "title": "۴. هم‌رده‌ها و قضیهٔ لاگرانژ",
+      "blocks": [
+        {
+          "id": "t4-coset-def",
+          "title": "همنهشتی به پیمانهٔ زیرگروه، هم‌رده‌ها و مثال S_3",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 15, "printedPage": null, "region": "نیمهٔ پایینی، تعریف رابطه و آغاز برهان" },
+            { "sourceId": "notes", "pdfPage": 16, "printedPage": null, "region": "کل صفحه، تعدی، استخراج gH و Hg و مثال S_3" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-coset-def.md",
+          "requires": ["t1-cyclic-def"],
+          "relatedIds": [],
+          "reminderId": "g-coset"
+        },
+        {
+          "id": "t4-coset-corr",
+          "title": "اصلاح نماد b و H ≤ G در صفحات ۱۵ تا ۱۸",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-coset-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t4-coset-def"
+        },
+        {
+          "id": "t4-coset-card-thm",
+          "title": "هم‌اندازه بودن هم‌رده‌ها و تناظر یک‌به‌یک چپ و راست",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 17, "printedPage": null, "region": "کل صفحه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-coset-card-thm.md",
+          "requires": ["t4-coset-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t4-coset-malik",
+          "title": "مالک: قضایای افراز، هم‌اندازی و تناظر هم‌رده‌ها",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 80, "printedPage": 163, "region": "قضیهٔ ۴۰۳۰۴، نتیجهٔ ۵۰۳۰۴ و قضیهٔ ۶۰۳۰۴" },
+            { "sourceId": "malik", "pdfPage": 81, "printedPage": 164, "region": "قضیهٔ ۸۰۳۰۴ و تعریف ۹۰۳۰۴" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-coset-malik.md",
+          "requires": ["t4-coset-card-thm"],
+          "relatedIds": [],
+          "forBlockId": "t4-coset-card-thm"
+        },
+        {
+          "id": "t4-lagrange-thm",
+          "title": "قضیهٔ لاگرانژ، اندیس، قضیهٔ اویلر و مثال‌های هم‌رده",
+          "kind": "theorem",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 18, "printedPage": null, "region": "کل صفحه" },
+            { "sourceId": "notes", "pdfPage": 19, "printedPage": null, "region": "بالای صفحه، تمرین‌ها و مثال‌های C^*" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-lagrange-thm.md",
+          "requires": ["t4-coset-card-thm"],
+          "relatedIds": [],
+          "reminderId": "g-index-lagrange"
+        },
+        {
+          "id": "t4-lagrange-books",
+          "title": "مقایسه با هرشتاین (مرتبهٔ اول) و مالک (لاگرانژ)",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "herstein", "pdfPage": 79, "printedPage": 70, "region": "قضیهٔ ۲.۴.۲ و ۳.۴.۲" },
+            { "sourceId": "herstein", "pdfPage": 80, "printedPage": 71, "region": "برهان مرتبهٔ اول و قضایای ۴.۴.۲ و ۵.۴.۲" },
+            { "sourceId": "malik", "pdfPage": 82, "printedPage": 165, "region": "قضیهٔ ۱۱۰۳۰۴" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-lagrange-books.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t4-lagrange-thm"
+        },
+        {
+          "id": "t4-lagrange-exp",
+          "title": "نکات امتحانی لاگرانژ، نادرستی عکس آن و شهود C^*",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-lagrange-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t4-lagrange-thm"
+        },
+        {
+          "id": "t4-fig-cosets",
+          "title": "شکل تعاملی: افراز هم‌رده‌ای C^* به دوایر و نیم‌خط‌ها",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-fig-cosets.md",
+          "requires": ["t4-lagrange-thm"],
+          "relatedIds": [],
+          "forBlockId": "t4-lagrange-thm",
+          "figure": { "type": "coset-partition", "group": "c-star" }
+        }
+      ]
+    },
+    {
+      "id": "normal-quotient",
+      "title": "۵. زیرگروه نرمال و گروه خارج‌قسمتی",
+      "blocks": [
+        {
+          "id": "t5-coset-op-trap",
+          "title": "تلهٔ عمل روی هم‌رده‌ها و مثال نقض S_3",
+          "kind": "counterexample",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 19, "printedPage": null, "region": "میانه تا پایین صفحه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-coset-op-trap.md",
+          "requires": ["t4-coset-def"],
+          "relatedIds": []
+        },
+        {
+          "id": "t5-normal-def",
+          "title": "شرط خوش‌تعریفی و تعریف زیرگروه نرمال",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 20, "printedPage": null, "region": "کل صفحه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-normal-def.md",
+          "requires": ["t5-coset-op-trap"],
+          "relatedIds": [],
+          "reminderId": "g-normal"
+        },
+        {
+          "id": "t5-normal-corr",
+          "title": "اصلاح d = bh' و هشدار تساوی مجموعه‌ای aH = Ha",
+          "kind": "correction",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-normal-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t5-normal-def"
+        },
+        {
+          "id": "t5-quotient-def",
+          "title": "گروه خارج‌قسمتی، ۴ شرط هم‌ارز نرمال بودن و A_n ⊴ S_n",
+          "kind": "definition",
+          "origin": "notes",
+          "refs": [
+            { "sourceId": "notes", "pdfPage": 21, "printedPage": null, "region": "کل صفحه" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-quotient-def.md",
+          "requires": ["t5-normal-def"],
+          "relatedIds": [],
+          "reminderId": "g-quotient"
+        },
+        {
+          "id": "t5-normal-quotient-books",
+          "title": "مقایسه با هرشتاین (هسته و خوش‌تعریفی) و مالک (بخش ۴۰۴)",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "herstein", "pdfPage": 94, "printedPage": 85, "region": "تعریف زیرگروه نرمال" },
+            { "sourceId": "herstein", "pdfPage": 102, "printedPage": 93, "region": "بخش ۶، انگیزهٔ گروه عاملی" },
+            { "sourceId": "herstein", "pdfPage": 103, "printedPage": 94, "region": "اثبات خوش‌تعریفی و قضیهٔ ۱.۶.۲" },
+            { "sourceId": "malik", "pdfPage": 91, "printedPage": 174, "region": "تعریف ۱۰۴۰۴ و مثال ۲۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 92, "printedPage": 175, "region": "قضایای ۳۰۴۰۴ و ۴۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 94, "printedPage": 177, "region": "مثال ۶۰۴۰۴ و قضیهٔ ۷۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 95, "printedPage": 178, "region": "تعریف ۸۰۴۰۴ و مثال‌های ۹۰۴۰۴ و ۱۰۰۴۰۴" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-normal-quotient-books.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t5-quotient-def"
+        },
+        {
+          "id": "t5-quotient-exp",
+          "title": "تکمیل گام‌های جابه‌جایی ۴ ⇒ ۱ و شهود علامت A_n",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-quotient-exp.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t5-quotient-def"
+        },
+        {
+          "id": "t5-fig-s3-symmetries",
+          "title": "شکل تعاملی سه‌بعدی: تقارن‌های مثلث S_3 و نرمال نبودن انعکاس",
+          "kind": "figure",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-fig-s3-symmetries.md",
+          "requires": ["t5-normal-def"],
+          "relatedIds": [],
+          "forBlockId": "t5-coset-op-trap",
+          "figure": { "type": "symmetry-cosets", "group": "s3", "subgroup": ["r0", "m1"] }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-f06-01",
+      "topicId": "cyclic-groups",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 83, "printedPage": 74, "region": "تمرین ۶.۱" }],
+      "number": "6.1",
+      "difficulty": 1,
+      "reminderIds": ["g-cyclic", "g-euler-phi"],
+      "question": "exercises/ex-f06-01.md",
+      "hints": [
+        "تعداد مولدهای گروه دوری متناهی از مرتبهٔ $n$ برابر مقدار $\\varphi(n)$ است.",
+        "برای $60 = 2^2 \\cdot 3 \\cdot 5$ می‌توانی از ضربی بودن تابع فی اویلر استفاده کنی."
+      ],
+      "solution": "exercises/ex-f06-01-solution.md",
+      "analysis": "مستقیم‌ترین تمرین برای تسلط بر فرمول تعداد مولدهای گروه دوری متناهی.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f06-03",
+      "topicId": "cyclic-groups",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 83, "printedPage": 74, "region": "تمرین ۶.۳" }],
+      "number": "6.3",
+      "difficulty": 1,
+      "reminderIds": ["g-cyclic", "g-element-order"],
+      "question": "exercises/ex-f06-03.md",
+      "hints": [
+        "در بخش‌های (الف) و (ب) از فرمول $o(k) = n / \\gcd(n, k)$ استفاده کن.",
+        "در بخش‌های (د) و (ه) به اندازه (قدر مطلق) عدد مختلط در $\\mathbb{C}^*$ نگاه کن."
+      ],
+      "solution": "exercises/ex-f06-03-solution.md",
+      "analysis": "مقایسهٔ محاسبهٔ مرتبه در گروه‌های جمعی متناهی و ضربی مختلط (از جمله یک نمونهٔ مرتبهٔ نامتناهی).",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f06-06",
+      "topicId": "cyclic-groups",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 84, "printedPage": 75, "region": "تمرین ۶.۶" }],
+      "number": "6.6",
+      "difficulty": 2,
+      "reminderIds": ["g-cyclic", "g-abelian", "g-v4", "g-sn-an"],
+      "question": "exercises/ex-f06-06.md",
+      "hints": [
+        "برای رد گزاره‌ها همیشه سراغ مثال‌های نقض استاندارد ($V_4$، $\\mathbb{Q}$، $S_3$) برو.",
+        "در بخش (ز) به متباین بودن با $20$ (نه اول بودن!) دقت کن."
+      ],
+      "solution": "exercises/ex-f06-06-solution.md",
+      "analysis": "مرور کامل تمام تله‌های مفهومی مبحث اول در یک تمرین درست/نادرست.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f06-09",
+      "topicId": "cyclic-groups",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 84, "printedPage": 75, "region": "تمرین ۶.۹" }],
+      "number": "6.9",
+      "difficulty": 3,
+      "reminderIds": ["g-element-order", "g-group"],
+      "question": "exercises/ex-f06-09.md",
+      "hints": [
+        "برای یک $x \\in G$ دلخواه، عنصر مزدوج $xax^{-1}$ را در نظر بگیر.",
+        "ثابت کن $(xax^{-1})^2 = e$ و $xax^{-1} \\neq e$؛ سپس از فرض یکتایی نتیجه بگیر."
+      ],
+      "solution": "exercises/ex-f06-09-solution.md",
+      "analysis": "تمرین کلاسیک برای یادگیری تکنیک مزدوج‌گیری در نظریهٔ گروه‌ها.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f07-01",
+      "topicId": "isomorphism-automorphism",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 95, "printedPage": 86, "region": "تمرین ۷.۱" }],
+      "number": "7.1",
+      "difficulty": 1,
+      "reminderIds": ["g-isomorphism", "g-v4", "g-cyclic"],
+      "question": "exercises/ex-f07-01.md",
+      "hints": [
+        "یکی از گروه‌ها دوری است و دیگری نیست.",
+        "تعداد اعضایی را بشمار که در معادلهٔ $x^2 = e$ صدق می‌کنند."
+      ],
+      "solution": "exercises/ex-f07-01-solution.md",
+      "analysis": "ساده‌ترین راه رد یکریختی: یافتن یک ناوردای ساختاری که در دو گروه فرق دارد.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f07-04",
+      "topicId": "isomorphism-automorphism",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 96, "printedPage": 87, "region": "تمرین ۷.۴" }],
+      "number": "7.4",
+      "difficulty": 2,
+      "reminderIds": ["g-isomorphism", "g-cyclic"],
+      "question": "exercises/ex-f07-04.md",
+      "hints": [
+        "هر عضو $x \\in G$ را به شکل توان صحیحی از مولد $a$ بنویس.",
+        "از خاصیت $\\phi(a^k) = (\\phi(a))^k$ استفاده کن."
+      ],
+      "solution": "exercises/ex-f07-04-solution.md",
+      "analysis": "مبنای نظری اینکه چرا در محاسبهٔ $\\operatorname{Aut}(\\mathbb{Z}_n)$ تنها مقدار $\\phi(1)$ را تعیین می‌کنیم.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f07-05",
+      "topicId": "isomorphism-automorphism",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 96, "printedPage": 87, "region": "تمرین ۷.۵" }],
+      "number": "7.5",
+      "difficulty": 2,
+      "reminderIds": ["g-isomorphism", "g-abelian", "g-cyclic"],
+      "question": "exercises/ex-f07-05.md",
+      "hints": [
+        "در بخش (ط) مثال نمایی $x \\mapsto e^x$ صفحهٔ ۸ جزوه را به یاد بیاور.",
+        "در بخش (ی) به قضیهٔ کیلی توجه کن."
+      ],
+      "solution": "exercises/ex-f07-05-solution.md",
+      "analysis": "سنجش درک دقیق مفهوم «خاصیت ساختاری» و شروط کامل یکریختی.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f07-03",
+      "topicId": "isomorphism-automorphism",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 96, "printedPage": 87, "region": "تمرین ۷.۳" }],
+      "number": "7.3",
+      "difficulty": 3,
+      "reminderIds": ["g-isomorphism", "g-subgroup"],
+      "question": "exercises/ex-f07-03.md",
+      "hints": [
+        "سه شرط آزمون زیرگروه را یکی‌یکی روی $\\phi(H)$ بررسی کن: ناتهی بودن، بسته بودن، وجود وارون.",
+        "از $\\phi(e) = e'$ و $\\phi(h^{-1}) = \\phi(h)^{-1}$ کمک بگیر."
+      ],
+      "solution": "exercises/ex-f07-03-solution.md",
+      "analysis": "ابزار اصلی اثبات‌هایی مثل تمرین ۱۲.۱۴ (نرمال بودن زیرگروه یکتا).",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f08-01",
+      "topicId": "direct-products",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 107, "printedPage": 98, "region": "تمرین ۸.۱" }],
+      "number": "8.1",
+      "difficulty": 1,
+      "reminderIds": ["g-ext-direct-product", "g-element-order"],
+      "question": "exercises/ex-f08-01.md",
+      "hints": [
+        "برای هر زوج $(a, b)$ مرتبه برابر $\\operatorname{lcm}(o(a), o(b))$ است.",
+        "اگر هیچ عضوی مرتبهٔ ۸ نداشته باشد گروه دوری نیست."
+      ],
+      "solution": "exercises/ex-f08-01-solution.md",
+      "analysis": "تمرین محاسباتی مستقیم برای تثبیت فرمول مرتبه در حاصل‌ضرب مستقیم.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f08-06",
+      "topicId": "direct-products",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 107, "printedPage": 98, "region": "تمرین ۸.۶" }],
+      "number": "8.6",
+      "difficulty": 1,
+      "reminderIds": ["g-ext-direct-product", "g-division-alg", "g-v4"],
+      "question": "exercises/ex-f08-06.md",
+      "hints": [
+        "در بخش (ج) ترتیب چپ‌به‌راست $(4, 2) \\in \\mathbb{Z}_{12} \\times \\mathbb{Z}_8$ را رعایت کن.",
+        "در بخش (ه) عضو $(a, b, c)$ وقتی مرتبهٔ متناهی دارد که $b = 0$ در $\\mathbb{Z}$ باشد."
+      ],
+      "solution": "exercises/ex-f08-06-solution.md",
+      "analysis": "مرور سریع مرتبه، حاصل‌ضرب و اعضای مرتبهٔ متناهی در ترکیب‌های نامتناهی.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f08-07",
+      "topicId": "direct-products",
+      "refs": [
+        { "sourceId": "fraleigh", "pdfPage": 107, "printedPage": 98, "region": "تمرین ۸.۷ (الف تا د)" },
+        { "sourceId": "fraleigh", "pdfPage": 108, "printedPage": 99, "region": "تمرین ۸.۷ (ه تا ی)" }
+      ],
+      "number": "8.7",
+      "difficulty": 2,
+      "reminderIds": ["g-ext-direct-product", "g-int-direct-product"],
+      "question": "exercises/ex-f08-07.md",
+      "hints": [
+        "در بخش (ط) مرتبهٔ کل گروه را با بیشترین مرتبهٔ یک عضو اشتباه نگیر!",
+        "در بخش (د) به شرط زیرگروه واقعی بودن و اندازهٔ گروه توجه کن."
+      ],
+      "solution": "exercises/ex-f08-07-solution.md",
+      "analysis": "جمع‌بندی خطاهای رایج دربارهٔ مرتبه و یکریختی حاصل‌ضرب‌های مستقیم.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f08-16",
+      "topicId": "direct-products",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 108, "printedPage": 99, "region": "تمرین ۸.۱۶" }],
+      "number": "8.16",
+      "difficulty": 3,
+      "reminderIds": ["g-int-direct-product", "g-sn-an"],
+      "question": "exercises/ex-f08-16.md",
+      "hints": [
+        "شرط سوم قضیهٔ حاصل‌ضرب مستقیم داخلی (جابه‌جایی اعضای $H$ و $K$) را آزمایش کن.",
+        "از محاسبات هم‌رده‌های $S_3$ در صفحهٔ ۱۶ جزوه برای مقایسهٔ $\\rho_1 \\mu_1$ و $\\mu_1 \\rho_1$ کمک بگیر."
+      ],
+      "solution": "exercises/ex-f08-16-solution.md",
+      "analysis": "مثال نقض مهم که نشان می‌دهد $G = HK$ و $H \\cap K = \\{e\\}$ به‌تنهایی برای حاصل‌ضرب مستقیم داخلی کافی نیست!",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f11-01",
+      "topicId": "cosets-lagrange",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 138, "printedPage": 129, "region": "تمرین ۱۱.۱" }],
+      "number": "11.1",
+      "difficulty": 1,
+      "reminderIds": ["g-coset", "g-index-lagrange"],
+      "question": "exercises/ex-f11-01.md",
+      "hints": [
+        "تعداد هم‌رده‌های چپ برابر اندیس $[G:H] = |G| / |H|$ است.",
+        "ابتدا مرتبهٔ هر زیرگروه تولیدشده را دقیق حساب کن."
+      ],
+      "solution": "exercises/ex-f11-01-solution.md",
+      "analysis": "محاسبهٔ پایهٔ اندیس با کاربرد مستقیم قضیهٔ لاگرانژ.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f11-03",
+      "topicId": "cosets-lagrange",
+      "refs": [
+        { "sourceId": "fraleigh", "pdfPage": 138, "printedPage": 129, "region": "تمرین ۱۱.۳ (بخش اول)" },
+        { "sourceId": "fraleigh", "pdfPage": 139, "printedPage": 130, "region": "تمرین ۱۱.۳ (ادامه)" }
+      ],
+      "number": "11.3",
+      "difficulty": 2,
+      "reminderIds": ["g-coset", "g-ext-direct-product", "g-isomorphism"],
+      "question": "exercises/ex-f11-03.md",
+      "hints": [
+        "ابتدا اعضای $H = \\langle (1, 2) \\rangle$ را بنویس (فقط ۲ عضو دارد!)، سپس ۴ هم‌ردهٔ چپ بساز.",
+        "چون گروه اصلی آبلی است عمل خوش‌تعریف است؛ مرتبهٔ هم‌ردهٔ $(0, 1) + H$ را بررسی کن."
+      ],
+      "solution": "exercises/ex-f11-03-solution.md",
+      "analysis": "پل آموزشی عالی از مبحث هم‌رده‌ها به ساختار گروه خارج‌قسمتی.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f11-06",
+      "topicId": "cosets-lagrange",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 139, "printedPage": 130, "region": "تمرین ۱۱.۶" }],
+      "number": "11.6",
+      "difficulty": 2,
+      "reminderIds": ["g-coset", "g-index-lagrange", "g-sn-an"],
+      "question": "exercises/ex-f11-06.md",
+      "hints": [
+        "در بخش‌های (د) و (و) به زیرگروه‌های $\\mathbb{Z}$ فکر کن.",
+        "در بخش (ط) یک گروه غیر‌دوری کوچک مثل $V_4$ یا $S_3$ را امتحان کن."
+      ],
+      "solution": "exercises/ex-f11-06-solution.md",
+      "analysis": "تفکیک دقیق بین گزاره‌های درستِ ناشی از لاگرانژ و تعمیم‌های غلطِ آن.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f11-08",
+      "topicId": "cosets-lagrange",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 139, "printedPage": 130, "region": "تمرین ۱۱.۸" }],
+      "number": "11.8",
+      "difficulty": 3,
+      "reminderIds": ["g-index-lagrange", "g-cyclic"],
+      "question": "exercises/ex-f11-08.md",
+      "hints": [
+        "یک عضو غیرهمانی $a \\neq e$ انتخاب کن و به زیرگروه $\\langle a \\rangle$ نگاه کن.",
+        "برای رد نامتناهی بودن از $\\langle a^2 \\rangle$ و برای رد مرکب بودن $n = rs$ از $\\langle a^r \\rangle$ استفاده کن."
+      ],
+      "solution": "exercises/ex-f11-08-solution.md",
+      "analysis": "یک اثبات زیبا و یکپارچه که از تعریف زیرگروه دوری و نبود زیرگروه واقعی، هم متناهی بودن و هم اول بودن مرتبه را می‌گیرد.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f12-03",
+      "topicId": "normal-quotient",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 152, "printedPage": 143, "region": "تمرین ۱۲.۳" }],
+      "number": "12.3",
+      "difficulty": 1,
+      "reminderIds": ["g-quotient", "g-index-lagrange"],
+      "question": "exercises/ex-f12-03.md",
+      "hints": [
+        "مرتبهٔ $G/N$ در حالت متناهی برابر $|G| / |N|$ است.",
+        "مرتبهٔ هم‌ردهٔ $a + N$ کوچک‌ترین $k > 0$ است که $ka \\in N$ شود."
+      ],
+      "solution": "exercises/ex-f12-03-solution.md",
+      "analysis": "تسلط محاسباتی بر مرتبهٔ گروه خارج‌قسمتی و مرتبهٔ یک هم‌رده.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f12-01",
+      "topicId": "normal-quotient",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 152, "printedPage": 143, "region": "تمرین ۱۲.۱" }],
+      "number": "12.1",
+      "difficulty": 2,
+      "reminderIds": ["g-quotient", "g-normal", "g-abelian"],
+      "question": "exercises/ex-f12-01.md",
+      "hints": [
+        "اعضای گروه خارج‌قسمتی $G/H$ چه نوع اشیائی هستند؟",
+        "برای اثبات آبلی بودن، باید با دو هم‌ردهٔ $aH$ و $bH$ شروع کنی."
+      ],
+      "solution": "exercises/ex-f12-01-solution.md",
+      "analysis": "برطرف کردن رایج‌ترین خطای امتحانی دانشجویان در فصل گروه خارج‌قسمتی.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f12-09",
+      "topicId": "normal-quotient",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 153, "printedPage": 144, "region": "تمرین ۱۲.۹" }],
+      "number": "12.9",
+      "difficulty": 2,
+      "reminderIds": ["g-normal", "g-quotient", "g-abelian"],
+      "question": "exercises/ex-f12-09.md",
+      "hints": [
+        "برای رد (و) به $\\mathbb{Z}/n\\mathbb{Z}$ و برای رد (ح) به $S_3/A_3$ نگاه کن.",
+        "در بخش (ی) بپرس آیا مجموعهٔ $n\\mathbb{R}$ برای $n \\ge 1$ زیرمجموعهٔ کوچکتری از $\\mathbb{R}$ است؟"
+      ],
+      "solution": "exercises/ex-f12-09-solution.md",
+      "analysis": "بررسی دقیق اینکه کدام خواص گروهی به خارج‌قسمت منتقل می‌شوند و کدام‌ها نمی‌شوند.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "ex-f12-14",
+      "topicId": "normal-quotient",
+      "refs": [{ "sourceId": "fraleigh", "pdfPage": 154, "printedPage": 145, "region": "تمرین ۱۲.۱۴" }],
+      "number": "12.14",
+      "difficulty": 3,
+      "reminderIds": ["g-normal", "g-isomorphism"],
+      "question": "exercises/ex-f12-14.md",
+      "hints": [
+        "برای هر $g \\in G$، نگاشت مزدوج‌گیری $i_g(x) = gxg^{-1}$ را بررسی کن.",
+        "تصویر $gHg^{-1} = i_g(H)$ یک زیرگروه با همان مرتبهٔ $|H|$ است؛ از فرض یکتایی چه نتیجه می‌شود؟"
+      ],
+      "solution": "exercises/ex-f12-14-solution.md",
+      "analysis": "ترکیب زیبای خودریختی داخلی، تمرین ۷.۳ و معیار مزدوج‌گیری نرمال بودن (صفحهٔ ۲۱ جزوه).",
+      "review": "approved",
+      "publicMode": "full"
+    }
+  ]
 }
