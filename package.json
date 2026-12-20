@@ -13,6 +13,7 @@
     "sample": "node scripts/validate.ts tests/fixtures",
     "check": "npm run typecheck && npm run validate && npm run sample && npm test",
     "ocr": "node scripts/ocr.ts",
+    "ocr:queue": "npm run ocr -- queue",
     "pilot:status": "npm run ocr -- status pilot",
     "pilot:prepare": "npm run ocr -- prepare pilot",
     "pilot:check": "npm run ocr -- check pilot"

@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { inspectJob, jobManifest, verifySource, pageSchema } from '../src/ocr.ts'
 import { parse, readJSON, sourceList } from '../src/data.ts'
@@ -17,8 +17,35 @@ function main() {
     }
     return
   }
+  if (action === 'queue') {
+    const preferred = [
+      'pilot',
+      'notes-02',
+      'notes-03',
+      'notes-04',
+      'books-malik-1',
+      'books-malik-2',
+      'books-herstein',
+      'exercises-fraleigh'
+    ]
+    const discovered = readdirSync('jobs')
+      .filter(name => name.endsWith('.json'))
+      .map(name => name.slice(0, -5))
+    const ordered = [
+      ...preferred.filter(id => discovered.includes(id)),
+      ...discovered.filter(id => !preferred.includes(id)).sort()
+    ]
+    for (const id of ordered) {
+      const job = inspectJob('.', id)
+      const count = (state: string) => job.pages.filter(p => p.state === state).length
+      console.log(
+        `${id} | total=${job.pages.length} ready=${count('ready')} review=${count('review')} pending=${count('pending')} invalid=${count('invalid')} stale=${count('stale')}`
+      )
+    }
+    return
+  }
   if (!action || !['prepare','status','check'].includes(action))
-    throw new Error('npm run ocr -- <sources|status|prepare|check> [job-id]')
+    throw new Error('npm run ocr -- <sources|queue|status|prepare|check> [job-id]')
   const job = inspectJob('.',jobId)
   if (action === 'prepare') {
     for (const path of ['work/jobs','work/reports','work/ocr/'+jobId,'work/images/'+jobId])

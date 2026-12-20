@@ -14,6 +14,7 @@
 
 - [مأموریت خودکفای صفحات ۱ تا ۴](instructions/gemini/01-pilot.md)
 - [قالب JSON و تقلب‌نامهٔ خطاهای ممنوع](instructions/gemini/format.md)
+- [اجرای دسته‌ای همهٔ نوبت‌های باقی‌مانده](instructions/gemini/05-batch-runner.md)
 - [ادامهٔ جزوه](instructions/gemini/02-notes.md) · [گزیده‌های کتاب‌ها](instructions/gemini/03-books.md) · [تمرین‌های فرالی](instructions/gemini/04-exercises.md)
 - [قرارداد محتوا، منابع، روش افزودن درس و نقشهٔ راه](docs/contracts.md)
 
@@ -57,6 +58,7 @@ npm run check
 | `npm run validate` | بررسی محتوای واقعی (`content/course.json`). صفر مبحث در شروع طبیعی است. |
 | `npm run sample` | بررسی نمونهٔ ساختگی در `tests/fixtures/` |
 | `npm run ocr -- sources` | تطبیق نام، اندازه و SHA-256 چهار PDF با فهرست منابع |
+| `npm run ocr:queue` | خلاصهٔ وضعیت صف همهٔ کارهای OCR (مناسب ادامهٔ خودکار) |
 | `npm run pilot:prepare` | تهیه یا بازیابی تصویرها و مانیفست ثابت `work/jobs/pilot.json` بدون OCR |
 | `npm run pilot:status` | نمایش وضعیت زندهٔ صفحات از روی خروجی‌های `work/ocr/` |
 | `npm run pilot:check` | اعتبارسنجی تحویل و نوشتن گزارش در `work/reports/pilot.json` |

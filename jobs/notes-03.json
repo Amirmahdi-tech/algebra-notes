@@ -1,0 +1,48 @@
+{
+  "sourceId": "notes",
+  "instructionVersion": 1,
+  "pages": [
+    {
+      "pdfPage": 10,
+      "scope": "کل صفحه شامل تعریف حاصل‌ضرب مستقیم خارجی، قضایای گروه بودن، آبلی بودن و مرتبهٔ عضو (g_1,...,g_n) و آغاز برهان مرتبه که در صفحهٔ ۱۱ ادامه دارد.",
+      "continuesTo": 11,
+      "continuesToKind": "proof"
+    },
+    {
+      "pdfPage": 11,
+      "scope": "کل صفحه: ادامهٔ برهان مرتبه از صفحهٔ ۱۰، مثال‌های Z_2×Z_2 و Z_2×Z_3 با مرتبه‌های زیر اعضا، قضیه و برهان Z_n×Z_m ≅ Z_{mn}، سوالات دوری بودن Z×Z_n و Z×Z، و تمرین تجزیهٔ Z_n در پایین صفحه.",
+      "continuesFrom": 10,
+      "continuesFromKind": "proof"
+    },
+    {
+      "pdfPage": 12,
+      "scope": "کل صفحه شامل مثال Z_6 و H×K، تعریف حاصل‌ضرب مستقیم داخلی، قضیهٔ هم‌ارزی شرایط و آغاز برهان که در صفحهٔ ۱۳ ادامه دارد.",
+      "continuesTo": 13,
+      "continuesToKind": "proof"
+    },
+    {
+      "pdfPage": 13,
+      "scope": "کل صفحه: ادامهٔ برهان صفحهٔ ۱۲، ادعای حاصل‌ضرب مستقیم داخلی بودن G_1×G_2 و آغاز برهان بخش (۱) که در صفحهٔ ۱۴ ادامه دارد.",
+      "continuesFrom": 12,
+      "continuesFromKind": "proof",
+      "continuesTo": 14,
+      "continuesToKind": "proof"
+    },
+    {
+      "pdfPage": 14,
+      "scope": "کل صفحه: ادامهٔ برهان صفحهٔ ۱۳، مقایسهٔ نمادگذاری ضرب مستقیم خارجی و جمع مستقیم، قضیهٔ دوری نبودن Z⊕Z_n و Z⊕Z و برهان بخش اول (با ثبت خطوط خط‌خورده در issues) که بخش دومش در صفحهٔ ۱۵ ادامه دارد.",
+      "continuesFrom": 13,
+      "continuesFromKind": "proof",
+      "continuesTo": 15,
+      "continuesToKind": "proof"
+    },
+    {
+      "pdfPage": 15,
+      "scope": "کل صفحه: ادامهٔ برهان دوری نبودن Z⊕Z از صفحهٔ ۱۴، گذار به رابطه‌های همنهشتی چپ و راست روی زیرگروه H، تعریف رابطه و قضیهٔ هم‌ارزی بودن آن و آغاز برهان (بازتابی و تقارنی) که در صفحهٔ ۱۶ ادامه دارد.",
+      "continuesFrom": 14,
+      "continuesFromKind": "proof",
+      "continuesTo": 16,
+      "continuesToKind": "proof"
+    }
+  ]
+}
