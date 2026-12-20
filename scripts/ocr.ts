@@ -1,0 +1,51 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { inspectJob, verifySource, pageSchema } from '../src/ocr.ts'
+import { parse, readJSON, sourceList } from '../src/data.ts'
+import { z } from 'zod'
+
+const [action, jobId = 'pilot'] = process.argv.slice(2)
+function save(file: string, value: unknown) {
+  writeFileSync(file, JSON.stringify(value, null, 2) + '\n', 'utf8')
+}
+function main() {
+  if (action === 'sources') {
+    const sources = parse(sourceList,readJSON('content/sources.json'),'sources.json')
+    for (const src of sources) {
+      verifySource('Resources/' + src.file,src)
+      console.log('OK',src.sourceId,src.file)
+    }
+    return
+  }
+  if (!action || !['prepare','status','check'].includes(action))
+    throw new Error('npm run ocr -- <sources|status|prepare|check> [job-id]')
+  const job = inspectJob('.',jobId)
+  if (action === 'prepare') {
+    for (const path of ['work/jobs','work/reports','work/ocr/'+jobId,'work/images/'+jobId])
+      mkdirSync(path,{recursive:true})
+    const render = spawnSync('python',['scripts/render.py'], {
+      input:JSON.stringify(job),encoding:'utf8',windowsHide:true
+    })
+    if (render.status !== 0) throw render.error ?? new Error(render.stderr.trim())
+    console.log(render.stdout.trim())
+    save('work/jobs/' + jobId + '.json',job)
+    save('work/jobs/page.schema.json',z.toJSONSchema(pageSchema))
+  }
+  for (const p of job.pages) {
+    console.log(p.pdfPage, p.state, p.output)
+    for (const issue of p.issues) console.log('  ',issue)
+  }
+  const ready = job.pages.filter(p => p.state === 'ready').length
+  const missing = job.pages.filter(p => !['ready','review'].includes(p.state)).length
+  console.log('Ready for editorial checking: ' + ready + '/' + job.pages.length)
+  if (action === 'check') {
+    mkdirSync('work/reports',{recursive:true})
+    save('work/reports/'+jobId+'.json',{...job,ready,missing})
+    if (missing) process.exitCode = 1
+    else if (ready < job.pages.length) process.exitCode = 2
+  }
+}
+try { main() } catch (error) {
+  console.error(String(error))
+  process.exitCode = 1
+}
