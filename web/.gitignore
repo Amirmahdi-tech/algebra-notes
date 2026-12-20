@@ -1,0 +1,4 @@
+node_modules/
+.vite/
+.taste-skill/
+.test-output/

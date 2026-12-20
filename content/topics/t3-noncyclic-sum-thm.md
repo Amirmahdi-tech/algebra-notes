@@ -4,7 +4,7 @@
 به‌فرض خلف $\mathbb{Z} \oplus \mathbb{Z}_n = \langle (a, b) \rangle$.
 - اگر $a = 0$: آنگاه $\langle (0, b) \rangle$ تنها حداکثر $n$ عضو دارد (چون $o(0, b) \mid n$)، که با نامتناهی بودن $\mathbb{Z} \oplus \mathbb{Z}_n$ تناقض دارد. پس $a \neq 0$.
 - اکنون ادعا می‌کنیم $(na, 1) \notin \langle (a, b) \rangle$. به‌فرض خلف اگر $k \in \mathbb{Z}$ باشد که $(na, 1) = k(a, b) = (ka, kb)$، داریم:
-  $$\begin{cases} na = ka & \text{در } \mathbb{Z} \\ 1 = kb & \text{در } \mathbb{Z}_n \end{cases}$$
+  $$\begin{cases} na = ka & \text{در}\; \mathbb{Z} \\ 1 = kb & \text{در}\; \mathbb{Z}_n \end{cases}$$
   چون $a \neq 0$، از معادلهٔ اول $k = n$ به دست می‌آید؛ با جای‌گذاری در معادلهٔ دوم در $\mathbb{Z}_n$ داریم $kb = nb \equiv 0 \neq 1 \pmod n$ (تناقض).
 
 **۲. برهان دوری نبودن $\mathbb{Z} \oplus \mathbb{Z}$ (صفحهٔ ۱۵):**

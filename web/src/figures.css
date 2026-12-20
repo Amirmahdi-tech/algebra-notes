@@ -1,0 +1,554 @@
+/* The interactive plates use a separate ink and brass palette. */
+.panel.dark {
+  --mint: #9adfff;
+  --amber: #ffc078;
+  --line: #344467;
+  --thumb: #739aca;
+  --track: #101933;
+  background: radial-gradient(ellipse at 50% 36%, #1b3062 0%, #111f43 36%, #0b142c 76%);
+  color: #edf4ff;
+}
+.dark .panel-heading,
+.dark .panel-tabs {
+  background: #0c1733;
+}
+.dark .panel-heading .icon,
+.dark .panel-tabs button:hover {
+  background: #1a2b50;
+  box-shadow: none;
+}
+.dark .panel-heading .icon:hover {
+  background: #304779;
+}
+.dark .panel-tabs button[aria-pressed='true'] {
+  color: #fff;
+  background: #233c69;
+  box-shadow: inset 0 0 0 1px #638bc9;
+}
+.dark .rich {
+  color: #d5dff5;
+}
+.dark .rich .reminder:hover {
+  background: #293a71;
+}
+.dark .panel-content {
+  padding-block: 12px 26px;
+  background-image: radial-gradient(#b4ccff12 0.8px, transparent 1px);
+  background-size: 17px 17px;
+}
+.figure {
+  max-width: 730px;
+  margin: auto;
+  text-align: center;
+  color: #e8efff;
+  container-type: inline-size;
+  --glass: linear-gradient(157deg, #253961, #152447);
+}
+.figure button {
+  min-height: 42px;
+  min-width: 42px;
+  justify-content: center;
+  padding: 6px 13px;
+  border-radius: 12px;
+  border: 1px solid #425985;
+  color: #e6f1ff;
+  background: var(--glass);
+  box-shadow:
+    inset 0 1px #c4ddff13,
+    0 3px 7px #050c212c;
+}
+.figure button:hover {
+  border-color: #acd8ff;
+  background: #2a4276;
+}
+.figure button[aria-pressed='true'],
+.figure .segments button[aria-pressed='true'] {
+  color: #091839;
+  background: linear-gradient(155deg, #c9efff, #81c7ff);
+  border-color: #c2e5ff;
+  box-shadow: 0 2px 0 #4686bc;
+}
+.figure .segments,
+.controls,
+.presets,
+.map-pairs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 3px auto 12px;
+}
+.figure .segments {
+  gap: 5px;
+}
+.figure .segments > span {
+  margin-inline-end: 5px;
+}
+.figure .segments button {
+  min-width: 45px;
+}
+.figure .reset,
+.figure .reset:hover {
+  color: #bbceef;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: 15px;
+  margin: 6px 0 0;
+  padding: 6px 10px;
+}
+.figure .reset:hover {
+  color: white;
+  text-decoration: underline;
+}
+.figure .reset svg {
+  width: 16px;
+}
+.figure .result {
+  margin: 13px auto;
+  color: var(--amber);
+}
+.figure p,
+.scene p {
+  font:
+    400 16px/1.9 Dana,
+    Tahoma,
+    sans-serif;
+  color: #c9d7f5;
+  margin: 12px auto;
+}
+.figure .math-line {
+  font:
+    21px/1.7 Georgia,
+    serif;
+  margin: 10px auto 14px;
+  color: #fff6e4;
+  text-wrap: balance;
+}
+.figure .diagram {
+  display: block;
+  width: min(100%, 380px, 42dvh);
+  margin: auto;
+  overflow: visible;
+  user-select: none;
+}
+.diagram text {
+  font: 16px Georgia;
+  text-anchor: middle;
+  fill: #e7f8ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    stroke-dasharray: 1;
+    animation: draw-segment 0.35s ease-out both;
+  }
+  @keyframes draw-segment {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .sym-choice button:hover svg {
+    transform: rotate(-12deg);
+  }
+  .mini-triangle {
+    transition: transform 0.2s;
+  }
+}
+.orbit-count {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin: 16px auto 0;
+  max-width: 360px;
+}
+.orbit-count.residues {
+  grid-template-columns: repeat(9, 1fr);
+}
+.orbit-count i {
+  font: 16px/1.8 Georgia;
+  border-radius: 8px;
+  color: #aabadd;
+  background: #142345;
+  border: 1px solid #354976;
+}
+.orbit-count .visited {
+  color: #ffe2b5;
+  border-color: #bd874e;
+  background: #493343;
+}
+.plane {
+  touch-action: none;
+  cursor: crosshair;
+}
+.lattice {
+  position: relative;
+  width: min(100%, 400px, 44dvh);
+  margin: 20px auto;
+}
+.figure .lattice svg {
+  width: 100%;
+}
+.lattice button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 30% 20%, #3b60a4, #162653);
+  border-radius: 100%;
+  border-color: #9bd1ff;
+  font: clamp(16px, 4cqi, 21px) Georgia;
+  padding: 0;
+  width: 16%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+.lattice button[aria-pressed='true'] {
+  background: linear-gradient(145deg, #ffdeaa, #ffab52);
+  border-color: #ffd194;
+  box-shadow: 0 0 0 4px #ffba651a;
+}
+.map-pairs {
+  font: 20px Georgia;
+  gap: 18px;
+  color: #ffc783;
+  margin: 16px auto;
+}
+.map-pairs svg {
+  color: #92bfff;
+}
+.cayley {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 20px auto;
+}
+.cayley table {
+  font: 22px/1.7 Georgia;
+  border-spacing: 5px;
+  background: #0a153299;
+  padding: 8px;
+  border: 1px solid #485d8a;
+  border-radius: 20px;
+}
+.cayley caption {
+  color: #f5f8ff;
+  padding-bottom: 10px;
+}
+.cayley th {
+  color: #a0c3f5;
+  font-weight: 400;
+  min-width: 32px;
+}
+.cayley button,
+.sym-choice button {
+  font-family: Georgia;
+  font-size: 19px;
+}
+.cayley button {
+  width: 54px;
+  height: 54px;
+}
+.cayley .match {
+  color: var(--amber);
+}
+.cayley .match button {
+  border-color: #f9bb7b;
+  background: #422f41;
+}
+.cayley .match button[aria-pressed='true'] {
+  background: #ffc078;
+  color: #112042;
+  box-shadow: 0 2px 0 #c58045;
+}
+.sliders {
+  display: flex;
+  justify-content: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  margin: 6px auto;
+}
+.sliders label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 18px/2 Georgia;
+}
+.sliders input {
+  accent-color: #ffc078;
+  width: clamp(76px, 20cqi, 125px);
+  min-height: 30px;
+  cursor: pointer;
+}
+.scene:not(.cover) {
+  height: clamp(245px, 37dvh, 420px);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+.scene:not(.cover) canvas {
+  position: absolute;
+  inset: 0;
+}
+.scene:not(.cover):active {
+  cursor: grabbing;
+}
+.wide .scene:not(.cover) {
+  height: min(52dvh, 620px);
+}
+.wide .figure .diagram:not(.lattice svg) {
+  width: min(100%, 54dvh);
+}
+.wide .lattice {
+  width: min(100%, 54dvh);
+}
+.orbit-map,
+.permutation {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #070f29a1;
+  border: 1px solid #3b507c;
+  border-radius: 16px;
+  padding: 9px 12px;
+  margin: 5px auto 13px;
+  max-width: 540px;
+}
+.orbit-map svg {
+  width: min(28%, 130px);
+  height: 70px;
+}
+.orbit-map bdi {
+  font: 16px/1.8 Georgia;
+  color: var(--mint);
+}
+.orbit-map > div,
+.orbit-map > span {
+  line-height: 1.75;
+}
+.orbit-map span {
+  color: var(--amber);
+}
+.permutation {
+  font-weight: 400;
+}
+.permutation strong {
+  font-weight: 600;
+}
+.permutation span {
+  display: flex;
+  gap: 14px;
+  font: 16px/1.5 Georgia;
+}
+.sym-choice {
+  margin: 12px auto 0;
+}
+.sym-choice > div,
+.coset-list > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.sym-choice i {
+  font: italic 20px Georgia;
+  width: 20px;
+}
+.sym-choice button,
+.coset-list span {
+  padding: 5px 3px;
+  flex: 1;
+  max-width: 61px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+.mini-triangle {
+  display: block;
+  width: min(100%, 29px);
+  margin: 0 auto;
+}
+.scene .mini-triangle {
+  width: 128px;
+}
+.reverse {
+  margin-inline-start: 8px;
+}
+.coset-list {
+  margin: 20px auto 10px;
+}
+.coset-list b {
+  font: 20px Georgia;
+  width: 53px;
+}
+.coset-list span {
+  font: 18px Georgia;
+  color: var(--amber);
+  background: #412f40;
+  border: 1px solid #a16e48;
+  border-radius: 12px;
+}
+.coset-list span.common {
+  color: var(--mint);
+  background: #17284e;
+  border-color: #415e90;
+}
+.dark :focus-visible,
+.home :focus-visible {
+  outline-color: var(--amber);
+}
+@container (max-width:455px) {
+  .cayley {
+    gap: 10px;
+  }
+  .cayley table {
+    padding: 4px;
+    border-spacing: 3px;
+    font-size: 19px;
+  }
+  .cayley th {
+    min-width: 23px;
+  }
+  .cayley button {
+    width: 43px;
+    height: 43px;
+  }
+}
+@container (max-width:360px) {
+  .figure .segments button,
+  .figure .controls button,
+  .figure button {
+    padding: 6px 8px;
+    font-size: 15px;
+  }
+  .figure .segments button {
+    min-width: 38px;
+  }
+  .sym-choice > div {
+    gap: 3px;
+  }
+  .figure .sym-choice button {
+    font-size: 17px;
+    padding: 4px 2px;
+  }
+  .figure .math-line {
+    font-size: 18px;
+  }
+  .figure .lattice button {
+    padding: 0;
+    font-size: 15px;
+  }
+  .figure .segments,
+  .figure .controls,
+  .figure .presets {
+    gap: 6px;
+    margin-block: 6px 12px;
+  }
+  .orbit-map {
+    padding: 10px 12px;
+    gap: 8px 12px;
+    font-size: 14px;
+  }
+  .orbit-map svg {
+    width: min(32%, 110px);
+    height: 62px;
+  }
+  .orbit-map bdi {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .orbit-map > span {
+    padding-inline: 4px;
+    white-space: nowrap;
+  }
+  .orbit-count i {
+    font-size: 14px;
+    padding: 0 2px;
+  }
+  .figure .reset {
+    font-size: 14px;
+    padding: 4px 6px;
+  }
+  .figure .reverse {
+    margin: 5px;
+  }
+}
+
+@container (max-width:300px) {
+  .cayley {
+    gap: 5px;
+  }
+  .cayley table {
+    table-layout: fixed;
+    width: 48%;
+    font-size: 17px;
+    border-spacing: 2px;
+    padding: 2px;
+    border-radius: 14px;
+  }
+  .cayley th:first-child {
+    width: 18%;
+    min-width: 0;
+  }
+  .figure .cayley button {
+    min-width: 0;
+    min-height: 36px;
+    width: 100%;
+    height: 38px;
+    padding: 0;
+    font-size: 18px;
+    border-radius: 9px;
+  }
+}
+/* Expanded view puts controls and the live model side by side. */
+@media (min-width: 1040px) and (min-height: 580px) {
+  .wide .figure {
+    position: relative;
+    max-width: none;
+    min-height: clamp(440px, 62vh, 630px);
+    padding: 24px 0 24px 54%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .wide .figure > :is(.scene, .lattice, .cayley, .diagram) {
+    position: absolute;
+    left: 25%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .wide .figure > .scene {
+    width: 51%;
+    height: clamp(420px, 62vh, 630px);
+  }
+  .wide .figure > .cayley {
+    width: 51%;
+  }
+  .wide .figure > .lattice,
+  .wide .figure > .diagram:not(.lattice svg) {
+    width: min(49%, 60vh);
+  }
+  .wide
+    .figure
+    > :is(.sym-choice, .orbit-map, .orbit-count, .permutation, .coset-list, .sliders, .math-line, details) {
+    width: 100%;
+  }
+  .wide .figure > .reverse {
+    margin: 4px 8px 4px 0;
+  }
+  .wide .figure[data-model='symmetry-cosets'] {
+    display: block;
+    min-height: 660px;
+  }
+  .wide .figure[data-model='symmetry-cosets'] > .scene {
+    top: min(335px, 40vh);
+  }
+  .wide .figure > .math-line {
+    overflow-wrap: anywhere;
+  }
+}

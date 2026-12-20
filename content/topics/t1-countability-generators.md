@@ -10,7 +10,7 @@ $$o(g^k) = \frac{n}{(k, n)}$$
 $$G = \langle g \rangle = \langle g^3 \rangle = \langle g^5 \rangle = \langle g^7 \rangle$$
 
 **تعریف مولد و تعداد مولدها:** عضو $g \in G$ را **مولد** گوییم هرگاه $G = \langle g \rangle$. برای گروه دوری متناهی از مرتبهٔ $n$:
-$$\text{مجموعهٔ مولدهای } G = \{g^k \mid 1 \le k \le n,\; (n, k) = 1\}, \qquad \# = \varphi(n)$$
+$$\text{مجموعهٔ مولدهای}\; G = \{g^k \mid 1 \le k \le n,\; (n, k) = 1\}, \qquad \# = \varphi(n)$$
 که $\varphi(n)$ [[g-euler-phi|تابع فی اویلر]] است.
 
 **ادعا و برهان (صفحهٔ ۲ و ۳):** اگر $G = \langle g \rangle$ نامتناهی باشد، تنها مولدهای آن $g$ و $g^{-1}$ هستند.
