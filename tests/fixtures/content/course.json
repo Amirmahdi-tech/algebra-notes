@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "cyclic",
+      "title": "نمونهٔ آزمایشی گروه دوری",
+      "blocks": [
+        {
+          "id": "generator",
+          "kind": "definition",
+          "title": "مولد",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/generator.md",
+          "requires": [],
+          "relatedIds": [],
+          "reminderId": "generator-recall"
+        },
+        {
+          "id": "generator-recall",
+          "kind": "reminder",
+          "title": "یادآوری مولد",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/generator-recall.md",
+          "requires": [],
+          "relatedIds": []
+        },
+        {
+          "id": "powers",
+          "kind": "theorem",
+          "title": "توان‌های یک مولد",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/powers.md",
+          "requires": [
+            "generator"
+          ],
+          "relatedIds": [
+            "powers-proof",
+            "step-eight"
+          ]
+        },
+        {
+          "id": "powers-proof",
+          "kind": "proof",
+          "title": "برهان آزمایشی",
+          "origin": "notes",
+          "refs": [
+            {
+              "sourceId": "demo",
+              "pdfPage": 3,
+              "printedPage": null,
+              "region": "پایین"
+            },
+            {
+              "sourceId": "demo",
+              "pdfPage": 4,
+              "printedPage": null,
+              "region": "بالا"
+            }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/powers-proof.md",
+          "requires": [
+            "generator"
+          ],
+          "relatedIds": []
+        },
+        {
+          "id": "step-eight",
+          "kind": "figure",
+          "title": "گام‌های پیمانه‌ای",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/step-eight.md",
+          "requires": [
+            "generator"
+          ],
+          "relatedIds": [],
+          "figure": {
+            "type": "modular-walk",
+            "modulus": 8,
+            "steps": [
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "eight",
+      "topicId": "cyclic",
+      "refs": [
+        {
+          "sourceId": "demo",
+          "pdfPage": 5,
+          "printedPage": null,
+          "region": "تمرین ساختگی ۱"
+        }
+      ],
+      "number": "۱",
+      "difficulty": 1,
+      "reminderId": "generator-recall",
+      "question": "exercises/eight.md",
+      "hints": [
+        "تکرار جمع را امتحان کن.",
+        "اولین بازگشت به صفر را پیدا کن."
+      ],
+      "solution": "exercises/eight-solution.md",
+      "analysis": "تعداد گام‌ها تا بازگشت به صفر همان مرتبهٔ عضو است.",
+      "review": "approved",
+      "publicMode": "full"
+    }
+  ]
+}
