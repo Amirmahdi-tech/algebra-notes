@@ -34,6 +34,26 @@ test('unknown symbol must have a review note and bad TeX points to segment', () 
   data.segments[0]!.markdown = '$a^{$'
   assert.throws(() => validatePage(data, input), /segments.0/)
 })
+test('pilot requires a proof link in both directions but other jobs allow text', () => {
+  const data = page()
+  const proof = {...input,continuationKind:'proof' as const}
+  data.segments[0]!.kind = 'exercise'
+  assert.throws(() => validatePage(data, proof), /proof/)
+  assert.equal(validatePage(data, input).pdfPage,4)
+  const third = {...proof,pdfPage:3,continuesFrom:undefined,continuesTo:4,minTables:undefined}
+  assert.throws(() => validatePage({...page(),pdfPage:3,segments:[
+    {kind:'text',region:'پایین',markdown:'نمونه',continuesTo:4}
+  ]}, third), /proof/)
+})
+test('JSON escapes must not silently turn TeX commands into control characters', () => {
+  const data = page()
+  for (const bad of ['$' + '\text{bad}$', '$' + '\frac{1}{2}$', '$a \neq b$']) {
+    data.segments[0]!.markdown = bad
+    assert.throws(() => validatePage(data,input), /segments.0.*escape/)
+  }
+  data.segments[0]!.markdown = '$\\frac{1}{2}$\n$$\na \\neq b\n$$'
+  assert.equal(validatePage(data,input).issues.length, 0)
+})
 test('partial batches resume, unresolved pages stay in review and obsolete source is refused', t => {
   const root = mkdtempSync(join(tmpdir(),'algebra-'))
   t.after(() => rmSync(root, {recursive:true,force:true}))

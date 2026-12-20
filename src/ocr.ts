@@ -9,6 +9,7 @@ const continuation = {
   continuesFrom: positive.optional(), continuesTo: positive.optional()
 }
 const selection = z.strictObject({
+  continuationKind: z.literal('proof').optional(),
   pdfPage: positive, scope: text, minTables: positive.optional(), ...continuation
 })
 const jobSchema = z.strictObject({
@@ -36,8 +37,10 @@ export function validatePage(raw: unknown, expected: Expected) {
   for (const key of ['sourceId','pdfPage','inputKey'] as const)
     if (page[key] !== expected[key]) throw new Error('unexpected ' + key)
   for (const key of ['continuesFrom','continuesTo'] as const) {
-    if (expected[key] && !page.segments.some(s => s.kind !== 'table' && s[key] === expected[key]))
-      throw new Error('missing ' + key + ' ' + expected[key])
+    if (expected[key] && !page.segments.some(s =>
+      s.kind !== 'table' && (!expected.continuationKind || s.kind === expected.continuationKind)
+        && s[key] === expected[key]))
+      throw new Error('missing ' + (expected.continuationKind ?? 'segment') + ' ' + key + ' ' + expected[key])
   }
   let tables = 0
   for (const [i, part] of page.segments.entries()) {

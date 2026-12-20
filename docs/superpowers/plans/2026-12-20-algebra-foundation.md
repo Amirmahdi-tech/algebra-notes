@@ -29,29 +29,29 @@
 **Files** package.json, tsconfig.json, src/course.ts, src/math.ts, scripts/validate.ts, content/, tests/course.test.ts and tests/fixtures/.
 **Interfaces** loadCourse(root: string) checks metadata, Markdown and links. math checks are shared with task 2.
 
-- [ ] Test a valid linked sample and mutations including duplicate ID, loop, unknown link, broken formula, incomplete hints and multi-page references.
-- [ ] Run `node --test tests/course.test.ts` and verify the missing validator.
-- [ ] Implement the contract with Zod, a reference index and KaTeX. Keep fixtures separate.
-- [ ] Run `npm run check` and verify a clean empty course plus a passing test suite.
-- [ ] Commit the validated course foundation.
+- [x] Test a valid linked sample and mutations including duplicate ID, loop, unknown link, broken formula, incomplete hints and multi-page references.
+- [x] Run `node --test tests/course.test.ts` and verify the missing validator.
+- [x] Implement the contract with Zod, a reference index and KaTeX. Keep fixtures separate.
+- [x] Run `npm run check` and verify a clean empty course plus a passing test suite.
+- [x] Commit the validated course foundation.
 
 ### Task 2: Prepare resumable Gemini jobs
 
 **Files** src/ocr.ts, scripts/ocr.ts, scripts/render.py, jobs/, tests/ocr.test.ts.
 **Interfaces** inspectJob(root: string, id: string) checks inputs and work/ocr. Read course source metadata from task 1.
 
-- [ ] Test range, invalid tables, uncertainty, stale fingerprints, completed jobs and an interrupted batch.
-- [ ] Run `node --test tests/ocr.test.ts` and confirm failure.
-- [ ] Implement status, prepare and check with read-only sources and versioned per-page outputs.
-- [ ] Run `npm run check` and pilot preparation twice. Expect four pages pending with no duplicated work.
-- [ ] Commit the handoff tools only.
+- [x] Test range, invalid tables, uncertainty, stale fingerprints, completed jobs and an interrupted batch.
+- [x] Run `node --test tests/ocr.test.ts` and confirm failure.
+- [x] Implement status, prepare and check with read-only sources and versioned per-page outputs.
+- [x] Run `npm run check` and pilot preparation twice. Expect four pages pending with no duplicated work.
+- [x] Commit the handoff tools only.
 
 ### Task 3: Deliver the Persian workflow
 
 **Files** README.md, docs/contracts.md, instructions/gemini/, tests/handoff.test.ts.
 **Interfaces** Document commands from tasks 1 and 2. A fresh agent starts from the pilot instructions.
 
-- [ ] Test the required local links and starter job definition before writing guides.
-- [ ] Write Persian instructions, worked format examples, failure recovery, stage boundaries and next step.
-- [ ] Run `npm run check`, verify local source identity and confirm an incomplete real OCR batch is not marked done.
-- [ ] Commit the guides and review all tracked files against the scope.
+- [x] Test the required local links and starter job definition before writing guides.
+- [x] Write Persian instructions, worked format examples, failure recovery, stage boundaries and next step.
+- [x] Run `npm run check`, verify local source identity and confirm an incomplete real OCR batch is not marked done.
+- [x] Commit the guides and review all tracked files against the scope.

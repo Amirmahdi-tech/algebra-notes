@@ -30,4 +30,10 @@ test('first Gemini handoff uses only notes 1–4 and captures both tables', () =
   assert.equal(job.pages[2]?.continuesTo,4)
   assert.equal(job.pages[3]?.continuesFrom,3)
   assert.equal(job.pages[3]?.minTables,2)
+  for (const item of job.pages.slice(2))
+    assert.ok('continuationKind' in item && item.continuationKind === 'proof')
+})
+test('agent stops instead of relying on stale files when preparation fails', () => {
+  const doc = readFileSync('instructions/gemini/format.md','utf8')
+  assert.ok(doc.includes('گزارش قدیمی') && doc.includes('توقف کن'))
 })

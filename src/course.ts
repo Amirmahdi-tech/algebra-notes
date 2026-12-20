@@ -35,6 +35,8 @@ const exercise = z.strictObject({
   hints: z.tuple([text, text]), solution: z.string().regex(/^exercises\/[a-z0-9-]+\.md$/),
   analysis: text, review, publicMode: z.enum(['full','reference']), referenceReason: text.optional()
 }).superRefine((ex,ctx) => {
+  if (ex.question === ex.solution)
+    ctx.addIssue({code:'custom',path:['solution'],message:'question and solution must be separate files'})
   if (ex.publicMode === 'reference' && !ex.referenceReason)
     ctx.addIssue({code:'custom',path:['referenceReason'],message:'explain reference mode'})
   if ((ex.publicMode === 'reference') !== ex.question.startsWith('local/'))
@@ -54,6 +56,11 @@ export function modularWalk(modulus: number, step: number): number[] {
   return result
 }
 
+function checkText(value: string, context: string, approved: boolean) {
+  if (approved && value.includes('[?]')) throw new Error(context + ': unresolved marker [?]')
+  checkMath(value, context)
+}
+
 export function validateCourse(raw: unknown, sources: unknown, root: string) {
   const course = parse(courseSchema, raw, 'course.json')
   const catalog = parse(sourceList, sources, 'sources.json')
@@ -63,7 +70,8 @@ export function validateCourse(raw: unknown, sources: unknown, root: string) {
   for (const item of [...course.topics, ...entries, ...course.exercises]) {
     if (ids.has(item.id)) throw new Error('course.json: duplicate id ' + item.id)
     ids.add(item.id)
-    if ('title' in item) checkMath(item.title, item.id)
+    if ('title' in item)
+      checkText(item.title, 'content/course.json ' + item.id + '.title', !('review' in item) || item.review === 'approved')
     if ('refs' in item) for (const r of item.refs) {
       const source = catalog.find(s => s.sourceId === r.sourceId)
       if (!source || r.pdfPage > source.pages)
@@ -76,10 +84,10 @@ export function validateCourse(raw: unknown, sources: unknown, root: string) {
       throw new Error(from + ': missing ' + (kind ?? 'block') + ' ' + key)
     return dest
   }
-  function checkBody(path: string) {
+  function checkBody(path: string, approved: boolean) {
     const file = join(root, path.startsWith('local/') ? '' : 'content', path)
     const body = parse(text, readFileSync(file, 'utf8'), file)
-    checkMath(body, file)
+    checkText(body, file, approved)
     const rest = body.replace(/\[\[([a-z][a-z0-9-]*)\|([^\[\]\n]+)\]\]/g, (_, key) => {
       const def = target(file, key)
       if (!def.reminderId) throw new Error(file + ': missing reminder for ' + key)
@@ -102,7 +110,7 @@ export function validateCourse(raw: unknown, sources: unknown, root: string) {
     visit(b.id)
     if (b.reminderId) target(b.id, b.reminderId, 'reminder')
     for (const key of b.relatedIds) target(b.id, key)
-    checkBody(b.body)
+    checkBody(b.body, b.review === 'approved')
   }
   let difficulty = 0
   for (const ex of course.exercises) {
@@ -110,9 +118,12 @@ export function validateCourse(raw: unknown, sources: unknown, root: string) {
     if (ex.difficulty < difficulty) throw new Error(ex.id + ': difficulty out of order')
     difficulty = ex.difficulty
     target(ex.id, ex.reminderId, 'reminder')
-    checkBody(ex.question)
-    checkBody(ex.solution)
-    for (const field of [...ex.hints, ex.analysis]) checkMath(field, ex.id)
+    const approved = ex.review === 'approved'
+    const label = 'content/course.json ' + ex.id
+    checkBody(ex.question, approved)
+    checkBody(ex.solution, approved)
+    ex.hints.forEach((hint, i) => checkText(hint, label + '.hints.' + i, approved))
+    checkText(ex.analysis, label + '.analysis', approved)
   }
   return course
 }

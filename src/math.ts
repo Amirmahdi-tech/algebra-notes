@@ -12,7 +12,11 @@ export function checkMath(text: string, location: string): void {
       open = { delimiter: token, start: match.index + token.length }
       continue
     }
-    const formula = text.slice(open.start, match.index).trim()
+    // JSON can silently turn a single TeX backslash into a tab, form feed or newline.
+    const raw = text.slice(open.start, match.index).replaceAll('\r\n', '\n')
+    if (/[\b\t\f\r]/.test(raw) || (token === '$' && raw.includes('\n')))
+      throw new Error(location + ': check JSON escapes and keep inline math on one line')
+    const formula = raw.trim()
     if (!formula) throw new Error(location + ': empty math')
     try {
       katex.renderToString(formula, { displayMode: token === '$$', throwOnError: true, trust: false })

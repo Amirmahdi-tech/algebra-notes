@@ -60,3 +60,31 @@ test('the public reference route still needs a question in the offline copy', ()
   Object.assign(data.exercises[0], { publicMode: 'reference', referenceReason: 'تمرین آزمایشی', question: 'local/exercises/eight.md' })
   assert.equal(validate(data).exercises[0]?.publicMode, 'reference')
 })
+test('approved lessons reject unreadable markers but keep drafts editable', () => {
+  const data = read('course.json')
+  const proof = data.topics[0].blocks[3]
+  proof.body = 'topics/unclear.md'
+  proof.review = 'needs-review'
+  validate(data)
+  proof.review = 'approved'
+  assert.throws(() => validate(data), /unclear.md.*unresolved/)
+})
+test('approved inline material reports file, id and exact field', () => {
+  const data = read('course.json')
+  const ex = data.exercises[0]
+  ex.analysis = '[?]'
+  assert.throws(() => validate(data), /course.json.*eight.*analysis.*unresolved/)
+  ex.analysis = 'آزمون'
+  ex.hints[1] = '$a^{$'
+  assert.throws(() => validate(data), /course.json.*eight.*hints.1/)
+  ex.hints[1] = '[?]'
+  assert.throws(() => validate(data), /course.json.*eight.*hints.1.*unresolved/)
+  ex.hints[1] = 'راهنما'
+  data.topics[0].blocks[0].title = '[?]'
+  assert.throws(() => validate(data), /course.json.*generator.*title.*unresolved/)
+})
+test('solution cannot be mistaken for the question', () => {
+  const data = read('course.json')
+  data.exercises[0].question = data.exercises[0].solution
+  assert.throws(() => validate(data), /solution/)
+})
