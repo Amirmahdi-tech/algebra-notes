@@ -4,6 +4,9 @@ import { z } from 'zod'
 export const id = z.string().regex(/^[a-z][a-z0-9-]*$/)
 export const text = z.string().trim().min(1)
 export const positive = z.int().positive()
+export function hasUnresolvedMarker(value: string): boolean {
+  return value.includes('[?]') || value.includes('[؟]')
+}
 export const sourceList = z.array(z.strictObject({
   sourceId: id, title: text, file: z.string().regex(/^[^/\\:]+\.pdf$/i),
   pages: positive, bytes: positive, sha256: z.string().regex(/^[a-f0-9]{64}$/)

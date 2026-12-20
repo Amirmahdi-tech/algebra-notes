@@ -1,5 +1,22 @@
 {
   "schemaVersion": 1,
+  "glossary": [
+    {
+      "id": "group-order",
+      "term": "مرتبه و اندیس $[G:H]$",
+      "summary": "مرتبهٔ گروه متناهی تعداد اعضای آن و اندیس $[G:H]$ تعداد هم‌رده‌های چپ $H$ در $G$ است.",
+      "review": "approved",
+      "visibility": "public"
+    },
+    {
+      "id": "generator-recall",
+      "term": "یادآوری مولد",
+      "summary": "تمام اعضای گروه با توان‌های این عضو به دست می‌آیند.",
+      "sourceBlockId": "generator",
+      "review": "approved",
+      "visibility": "public"
+    }
+  ],
   "topics": [
     {
       "id": "cyclic",
@@ -17,18 +34,6 @@
           "requires": [],
           "relatedIds": [],
           "reminderId": "generator-recall"
-        },
-        {
-          "id": "generator-recall",
-          "kind": "reminder",
-          "title": "یادآوری مولد",
-          "origin": "authored",
-          "refs": [],
-          "review": "approved",
-          "visibility": "public",
-          "body": "topics/generator-recall.md",
-          "requires": [],
-          "relatedIds": []
         },
         {
           "id": "powers",
@@ -72,7 +77,8 @@
           "requires": [
             "generator"
           ],
-          "relatedIds": []
+          "relatedIds": [],
+          "forBlockId": "powers"
         },
         {
           "id": "step-eight",
@@ -87,12 +93,55 @@
             "generator"
           ],
           "relatedIds": [],
+          "forBlockId": "powers",
           "figure": {
             "type": "modular-walk",
             "modulus": 8,
             "steps": [
               2,
               3
+            ]
+          }
+        },
+        {
+          "id": "board-fix",
+          "kind": "correction",
+          "title": "اصلاح نماد آزمایشی",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/board-fix.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "powers"
+        }
+      ]
+    },
+    {
+      "id": "direct-product-sample",
+      "title": "نمونهٔ آزمایشی ضرب مستقیم",
+      "blocks": [
+        {
+          "id": "torus-walk",
+          "kind": "figure",
+          "title": "مسیر روی چنبره",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/torus-walk.md",
+          "requires": [
+            "generator"
+          ],
+          "relatedIds": [],
+          "figure": {
+            "type": "direct-product-torus",
+            "m": 2,
+            "n": 3,
+            "startStep": [
+              1,
+              1
             ]
           }
         }
@@ -112,8 +161,11 @@
         }
       ],
       "number": "۱",
-      "difficulty": 1,
-      "reminderId": "generator-recall",
+      "difficulty": 3,
+      "reminderIds": [
+        "generator-recall",
+        "group-order"
+      ],
       "question": "exercises/eight.md",
       "hints": [
         "تکرار جمع را امتحان کن.",
@@ -121,6 +173,32 @@
       ],
       "solution": "exercises/eight-solution.md",
       "analysis": "تعداد گام‌ها تا بازگشت به صفر همان مرتبهٔ عضو است.",
+      "review": "approved",
+      "publicMode": "full"
+    },
+    {
+      "id": "torus-easy",
+      "topicId": "direct-product-sample",
+      "refs": [
+        {
+          "sourceId": "demo",
+          "pdfPage": 5,
+          "printedPage": null,
+          "region": "تمرین ساختگی ۲"
+        }
+      ],
+      "number": "۲",
+      "difficulty": 1,
+      "reminderIds": [
+        "group-order"
+      ],
+      "question": "exercises/torus-easy.md",
+      "hints": [
+        "توان‌های عضو $(1,1)$ را حساب کن.",
+        "اولین بار بازگشت به $(0,0)$ را ببین."
+      ],
+      "solution": "exercises/torus-easy-solution.md",
+      "analysis": "وقتی $(m,n)=1$ باشد حاصل‌ضرب مستقیم دوری است.",
       "review": "approved",
       "publicMode": "full"
     }

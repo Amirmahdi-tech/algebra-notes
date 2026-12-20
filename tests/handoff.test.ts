@@ -11,6 +11,7 @@ test('README leads a new agent to a self-contained pilot and valid contract', ()
     'instructions/gemini/04-exercises.md','instructions/gemini/format.md','docs/contracts.md']
   for (const file of docs) {
     const doc = readFileSync(file,'utf8')
+    assert.ok(!/\bcodex\b/i.test(doc), file + ' should not hardcode Codex')
     if (file === 'README.md') assert.ok(doc.includes(entry))
     for (const [,link] of doc.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
       if (link && !link.startsWith('https://'))
@@ -20,20 +21,37 @@ test('README leads a new agent to a self-contained pilot and valid contract', ()
   const format = readFileSync('instructions/gemini/format.md','utf8')
   const json = format.split('~~~json')[1]!.split('~~~')[0]!
   assert.equal(validatePage(JSON.parse(json),{
-    inputKey:'0'.repeat(64),sourceId:'demo',pdfPage:4,continuesFrom:3,minTables:1
+    inputKey:'0'.repeat(64),sourceId:'demo',pdfPage:4,
+    continuesFrom:3,continuesFromKind:'proof',
+    continuesTo:5,continuesToKind:'definition',
+    minTables:1
   }).issues.length,1)
 })
-test('first Gemini handoff uses only notes 1–4 and captures both tables', () => {
-  const job = readJSON('jobs/pilot.json') as {sourceId:string; pages: {pdfPage:number; minTables?:number;continuesTo?:number;continuesFrom?:number}[]}
+
+test('first Gemini handoff uses only notes 1–4 with mixed continuations and both tables', () => {
+  const job = readJSON('jobs/pilot.json') as {
+    sourceId: string
+    pages: {
+      pdfPage: number
+      minTables?: number
+      continuesTo?: number
+      continuesToKind?: string
+      continuesFrom?: number
+      continuesFromKind?: string
+    }[]
+  }
   assert.equal(job.sourceId,'notes')
   assert.deepEqual(job.pages.map(p=>p.pdfPage),[1,2,3,4])
   assert.equal(job.pages[2]?.continuesTo,4)
+  assert.equal(job.pages[2]?.continuesToKind,'proof')
   assert.equal(job.pages[3]?.continuesFrom,3)
+  assert.equal(job.pages[3]?.continuesFromKind,'proof')
+  assert.equal(job.pages[3]?.continuesTo,5)
+  assert.equal(job.pages[3]?.continuesToKind,'definition')
   assert.equal(job.pages[3]?.minTables,2)
-  for (const item of job.pages.slice(2))
-    assert.ok('continuationKind' in item && item.continuationKind === 'proof')
 })
-test('agent stops instead of relying on stale files when preparation fails', () => {
+
+test('format guide documents ASCII digits, [?] vs [؟], and failure recovery', () => {
   const doc = readFileSync('instructions/gemini/format.md','utf8')
-  assert.ok(doc.includes('گزارش قدیمی') && doc.includes('توقف کن'))
+  assert.ok(doc.includes('0-9') && doc.includes('[؟]') && doc.includes('گزارش قدیمی') && doc.includes('توقف کن'))
 })

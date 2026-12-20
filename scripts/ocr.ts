@@ -1,6 +1,6 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { inspectJob, verifySource, pageSchema } from '../src/ocr.ts'
+import { inspectJob, jobManifest, verifySource, pageSchema } from '../src/ocr.ts'
 import { parse, readJSON, sourceList } from '../src/data.ts'
 import { z } from 'zod'
 
@@ -23,12 +23,14 @@ function main() {
   if (action === 'prepare') {
     for (const path of ['work/jobs','work/reports','work/ocr/'+jobId,'work/images/'+jobId])
       mkdirSync(path,{recursive:true})
-    const render = spawnSync('python',['scripts/render.py'], {
+    rmSync('work/jobs/' + jobId + '.json', { force: true })
+    const pythonCmd = process.env.PYTHON || 'python'
+    const render = spawnSync(pythonCmd,['scripts/render.py'], {
       input:JSON.stringify(job),encoding:'utf8',windowsHide:true
     })
     if (render.status !== 0) throw render.error ?? new Error(render.stderr.trim())
     console.log(render.stdout.trim())
-    save('work/jobs/' + jobId + '.json',job)
+    save('work/jobs/' + jobId + '.json',jobManifest(job))
     save('work/jobs/page.schema.json',z.toJSONSchema(pageSchema))
   }
   for (const p of job.pages) {

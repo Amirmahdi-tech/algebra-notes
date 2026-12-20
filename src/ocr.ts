@@ -2,26 +2,39 @@ import { createHash } from 'node:crypto'
 import { closeSync, existsSync, openSync, readSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { id, parse, positive, readJSON, sourceList, text } from './data.ts'
+import { hasUnresolvedMarker, id, parse, positive, readJSON, sourceList, text } from './data.ts'
 import { checkMath } from './math.ts'
 
+export const textSegmentKind = z.enum(['definition','theorem','proof','example','exercise','text','figure'])
+const rotation = z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)])
 const continuation = {
   continuesFrom: positive.optional(), continuesTo: positive.optional()
 }
 const selection = z.strictObject({
-  continuationKind: z.literal('proof').optional(),
-  pdfPage: positive, scope: text, minTables: positive.optional(), ...continuation
+  pdfPage: positive,
+  scope: text,
+  minTables: positive.optional(),
+  rotate: rotation.optional(),
+  continuesFrom: positive.optional(),
+  continuesFromKind: textSegmentKind.optional(),
+  continuesTo: positive.optional(),
+  continuesToKind: textSegmentKind.optional()
+}).superRefine((spec, ctx) => {
+  if (spec.continuesFromKind && !spec.continuesFrom)
+    ctx.addIssue({ code: 'custom', path: ['continuesFromKind'], message: 'continuesFromKind requires continuesFrom' })
+  if (spec.continuesToKind && !spec.continuesTo)
+    ctx.addIssue({ code: 'custom', path: ['continuesToKind'], message: 'continuesToKind requires continuesTo' })
 })
 const jobSchema = z.strictObject({
   sourceId: id, instructionVersion: positive, pages: z.array(selection).min(1)
 })
 const segment = z.discriminatedUnion('kind', [
   z.strictObject({
-    kind: z.enum(['definition','theorem','proof','example','exercise','text','figure']),
+    kind: textSegmentKind,
     region: text, markdown: text, ...continuation
   }),
   z.strictObject({
-    kind: z.literal('table'), region: text,
+    kind: z.literal('table'), region: text, caption: text.optional(),
     rows: z.array(z.array(text).min(2)).min(2)
   })
 ])
@@ -36,11 +49,12 @@ export function validatePage(raw: unknown, expected: Expected) {
   const page = parse(pageSchema, raw, 'p' + expected.pdfPage)
   for (const key of ['sourceId','pdfPage','inputKey'] as const)
     if (page[key] !== expected[key]) throw new Error('unexpected ' + key)
-  for (const key of ['continuesFrom','continuesTo'] as const) {
-    if (expected[key] && !page.segments.some(s =>
-      s.kind !== 'table' && (!expected.continuationKind || s.kind === expected.continuationKind)
-        && s[key] === expected[key]))
-      throw new Error('missing ' + (expected.continuationKind ?? 'segment') + ' ' + key + ' ' + expected[key])
+  for (const [key, kindKey] of [['continuesFrom','continuesFromKind'], ['continuesTo','continuesToKind']] as const) {
+    const reqPage = expected[key]
+    const reqKind = expected[kindKey]
+    if (reqPage && !page.segments.some(s =>
+      s.kind !== 'table' && (!reqKind || s.kind === reqKind) && s[key] === reqPage))
+      throw new Error('missing ' + (reqKind ?? 'segment') + ' ' + key + ' ' + reqPage)
   }
   let tables = 0
   for (const [i, part] of page.segments.entries()) {
@@ -49,6 +63,7 @@ export function validatePage(raw: unknown, expected: Expected) {
       tables++
       if (!part.rows.every(row => row.length === part.rows[0]!.length))
         throw new Error(label + ': unequal rows')
+      if (part.caption) checkMath(part.caption, label + '.caption')
       part.rows.forEach((row,r) => row.forEach((cell,c) => checkMath(cell,label + '.rows.' + r + '.' + c)))
     } else {
       if ((part.continuesFrom && part.continuesFrom !== page.pdfPage-1) ||
@@ -58,7 +73,7 @@ export function validatePage(raw: unknown, expected: Expected) {
     }
   }
   if (tables < (expected.minTables ?? 0)) throw new Error('missing table on page ' + page.pdfPage)
-  if (!page.issues.length && JSON.stringify(page.segments).includes('[?]'))
+  if (!page.issues.length && hasUnresolvedMarker(JSON.stringify(page.segments)))
     throw new Error('unknown symbol requires issues')
   return page
 }
@@ -118,5 +133,16 @@ export function inspectJob(root: string, jobId: string) {
     const expected = {...spec, sourceId:job.sourceId, inputKey}
     return {...expected, output, image, ...stateOf(join(root,output),expected)}
   })
-  return {jobId, instructionVersion:job.instructionVersion, file: source.file, pageCount:source.pages, pages}
+  return {jobId, sourceId: job.sourceId, instructionVersion:job.instructionVersion, file: source.file, pageCount:source.pages, pages}
+}
+
+export function jobManifest(job: ReturnType<typeof inspectJob>) {
+  return {
+    jobId: job.jobId,
+    sourceId: job.sourceId,
+    instructionVersion: job.instructionVersion,
+    file: job.file,
+    pageCount: job.pageCount,
+    pages: job.pages.map(({ state: _state, issues: _issues, ...entry }) => entry)
+  }
 }
