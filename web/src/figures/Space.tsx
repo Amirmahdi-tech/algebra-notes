@@ -76,6 +76,10 @@ function coverArt() {
       ),
     )
   }
+  // Trace one closed path around both directions of the cover torus.
+  const thread = (t: number) => point(t * tau, t * tau * 3, 0.89)
+  g.add(line(curve(thread, 384), 0xffcf86, 0.9))
+  for (const t of [0.1, 0.43, 0.76]) g.add(dot(thread(t), 0xffd393, 0.038))
   g.rotation.set(-0.97, 0, 0)
   const rim = line(
     curve((t) => point(t * tau, 0, 1.08), 192),
@@ -411,11 +415,12 @@ function Scene(props: SceneProps) {
     }
     function applyCoverPose() {
       const target = rt.art
-      target.rotation.x = -0.97 + 0.13 * Math.sin(phase) + pointerY * 0.28
+      target.rotation.x = -0.97 + 0.09 * Math.sin(phase) + pointerY * 0.19
       target.rotation.y = 0.17 * Math.sin(phase * 0.8) + pointerX * 0.38
       holder.rotation.z = 0.41 + 0.1 * Math.sin(phase * 0.53)
     }
     function track(e: PointerEvent) {
+      if (state.current.paused) return
       const r = div.getBoundingClientRect()
       if (r.width < 1 || r.height < 1) return
       pointerX = (e.clientX - r.left) / r.width - 0.5
@@ -424,6 +429,7 @@ function Scene(props: SceneProps) {
       schedule()
     }
     function reset() {
+      if (state.current.paused) return
       pointerX = pointerY = 0
       applyCoverPose()
       schedule()
@@ -436,7 +442,7 @@ function Scene(props: SceneProps) {
       const w = div.clientWidth,
         h = div.clientHeight
       if (w < 1 || h < 1) return
-      const half = cover ? Math.max(2.25, (2.98 * h) / w) : Math.max(2.95, (2.95 * h) / w)
+      const half = cover ? Math.max(2.34, (3.12 * h) / w) : Math.max(2.95, (2.95 * h) / w)
       camera.top = half
       camera.bottom = -half
       camera.left = (-half * w) / h

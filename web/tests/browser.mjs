@@ -112,6 +112,20 @@ async function run(mode) {
     await open('', '.hero')
     await seen('.scene canvas')
     await cap(mode)
+    await click('.find')
+    await seen('.drawer input:focus')
+    await el('.drawer input').fill('يكريختي')
+    await seen('.drawer a[href="#lesson/t2-iso-def"]')
+    await el('.drawer input').fill('۶٫۱')
+    await seen('.drawer a[href="#exercise/ex-f06-01"]')
+    await el('.drawer input').fill('بدون نتیجه')
+    await click('.drawer [role="status"] button')
+    assert.equal(await el('.drawer input').inputValue(), '')
+    await page.keyboard.press('Escape')
+    await seen('.find:focus')
+    await page.keyboard.press('Control+k')
+    await seen('.drawer input:focus')
+    await page.keyboard.press('Escape')
     if (full) {
       for (const width of [1920, 1366, 1024, 768, 390, 320]) {
         await size(width)
@@ -128,6 +142,12 @@ async function run(mode) {
         if (width === 390) {
           await page.evaluate(() => scrollTo(0, 0))
           await cap('home-mobile')
+          await click('.browse')
+          await click('.categories button:last-child')
+          await seen('.drawer a[href="#exercise/ex-f06-01"]')
+          await check()
+          await click('.drawer .close')
+          await seen('.browse:focus')
         }
       }
       await size(1366)
@@ -176,6 +196,8 @@ async function run(mode) {
     await page.waitForTimeout(300)
     const box = await el('.brand').boundingBox()
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await seen('.syllabus progress[value="1"]')
+    assert.match(await text('.chapter small'), /۱ از ۵/)
     await click('.home .primary')
     await seen('#t1-subgroup-cyclic-proof')
     await page.waitForTimeout(220)

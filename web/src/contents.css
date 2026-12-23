@@ -1,0 +1,169 @@
+.drawer {
+  width: min(440px, 100vw);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  inset: 0 0 0 auto;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.drawer::backdrop {
+  background: #02151bd1;
+  backdrop-filter: blur(5px);
+}
+.drawer .dialog-in {
+  padding: 0;
+  min-height: 100%;
+}
+.drawer .close {
+  z-index: 2;
+  color: white;
+  top: 20px;
+  left: 20px;
+}
+.drawer header {
+  padding: 24px 6% 20px;
+  background:
+    radial-gradient(#8accbb28 0.8px, transparent 1px) 0 0/16px 16px,
+    linear-gradient(110deg, #124740, #09292f 74%);
+  color: #f6faed;
+}
+.drawer h2 {
+  font:
+    800 26px/1.5 Doran,
+    sans-serif;
+  margin-bottom: 20px;
+}
+.drawer label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding-inline: 14px;
+  background: #fffcf3;
+  color: var(--sea);
+}
+.drawer label:focus-within {
+  outline: 3px solid var(--amber);
+}
+.drawer input {
+  min-width: 0;
+  width: 100%;
+  background: none;
+  color: var(--ink);
+  font: var(--ui);
+  font-size: 16px;
+  padding-block: 11px;
+  border: 0;
+  outline: none;
+}
+.drawer input::placeholder {
+  color: var(--muted);
+}
+.results {
+  padding: 0 4% 24px;
+}
+.results [role='status'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+}
+.categories {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.categories button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.categories button {
+  justify-content: center;
+  flex: 1;
+  padding: 8px 0;
+  gap: 7px;
+  border-radius: 12px;
+  background: #031e2580;
+  font-size: 16px;
+}
+.categories button span {
+  font-size: 14px;
+}
+.categories button[aria-pressed='true'] {
+  color: var(--night);
+  background: var(--mint);
+}
+.drawer details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 6px;
+}
+.drawer summary,
+.drawer details a {
+  padding: 12px 10px;
+  width: 100%;
+}
+.drawer summary {
+  font-size: 18px;
+}
+.drawer summary:after {
+  display: none;
+}
+.drawer summary .lucide {
+  width: 17px;
+  transition: transform 0.2s;
+}
+.drawer .tally,
+.drawer summary .glyph + .lucide {
+  margin-inline-start: auto;
+}
+.drawer details[open] summary .lucide {
+  transform: rotate(180deg);
+}
+.drawer .glyph {
+  width: 30px;
+  color: var(--sea);
+}
+.drawer details a {
+  justify-content: space-between;
+  font:
+    400 16px/1.8 Dana,
+    Tahoma;
+  padding: 10px 14px;
+}
+.drawer details a:hover,
+.drawer a[aria-current] {
+  background: #dcefe5;
+  color: #085549;
+}
+.drawer a[aria-current] {
+  box-shadow: inset -3px 0 var(--sea);
+}
+.drawer .tally {
+  font-size: 14px;
+  color: var(--muted);
+}
+.drawer summary:hover,
+.drawer [role='status'] button,
+.drawer a svg.lucide {
+  color: var(--sea);
+}
+.drawer [role='status'] button {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 380px) {
+  .drawer summary {
+    font-size: 16px;
+    gap: 6px;
+    padding-inline: 2px;
+  }
+  .drawer .tally {
+    font-size: 13px;
+  }
+  .categories button {
+    font-size: 15px;
+  }
+}

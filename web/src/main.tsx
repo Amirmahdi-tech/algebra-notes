@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { useState, useLayoutEffect, useEffect, useRef } from 'react'
-import { ListTree, BookOpen, ArrowLeft, Check, Undo2, NotebookPen, Rows3, BookOpenText } from 'lucide-react'
+import { ListTree, BookOpen, ArrowLeft, Undo2, NotebookPen, Rows3, BookOpenText } from 'lucide-react'
 import {
   topics,
   topicNames,
@@ -17,15 +17,17 @@ import {
   title,
 } from './index'
 import { persistent, position, save, saved, visibleLesson, visibleSection } from './progress'
-import { Difficulty } from './Engraving'
+import Contents from './Contents'
 import { Dialog, Glyph, Inline, Logo } from './common'
 import Home from './Home'
 import Reader from './Reader'
 import Exercises from './Exercises'
 import 'katex/dist/katex.min.css'
 import './style.css'
+import './cover.css'
 import './reading.css'
 import './figures.css'
+import './contents.css'
 
 history.scrollRestoration = 'manual'
 let visitSeq = 0
@@ -74,11 +76,33 @@ function App() {
     setScreen(route())
   }
   const [done, setDone] = useState(saved.done)
-  const [drawer, setDrawer] = useState(false)
+  const [drawer, setDrawer] = useState<'index' | 'search'>()
   const [tip, setTip] = useState<Tip>()
   const [wide, setWide] = useState(false)
   const [offlineWarning, warn] = useState(!persistent())
-  const ref = useRef<HTMLButtonElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+  function openIndex(search: boolean) {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setDrawer(search ? 'search' : 'index')
+  }
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.code === 'KeyK' &&
+        !event.altKey &&
+        !event.shiftKey &&
+        !wide &&
+        !tip
+      ) {
+        event.preventDefault()
+        if (drawer) document.querySelector<HTMLInputElement>('.drawer input')?.focus()
+        else openIndex(true)
+      }
+    }
+    addEventListener('keydown', shortcut)
+    return () => removeEventListener('keydown', shortcut)
+  }, [drawer, wide, tip])
   const jump = history.state?.jump
   function closeTip() {
     setTip(undefined)
@@ -106,7 +130,7 @@ function App() {
   }, [screen, current, ex])
   useEffect(() => {
     const update = () => {
-      setDrawer(false)
+      setDrawer(undefined)
       setTip(undefined)
       const next = route()
       setReading(next.current)
@@ -156,7 +180,7 @@ function App() {
       follow(
         a.getAttribute('href')!,
         a.hasAttribute('data-jump') ? tip : undefined,
-        a.dataset.resume === 'true' || (!!ex && !a.closest('main')),
+        a.dataset.resume === 'true',
       )
     }
     const noStorage = () => warn(true)
@@ -182,8 +206,20 @@ function App() {
           مرورگر امکان ذخیرهٔ پیشرفت را ندارد. مطالعه در این نشست ادامه دارد.
         </div>
       )}
+      {drawer && (
+        <Contents
+          topic={topic}
+          reading={reading?.id}
+          question={question?.id}
+          search={drawer === 'search'}
+          close={() => {
+            setDrawer(undefined)
+            requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }))
+          }}
+        />
+      )}
       {home ? (
-        <Home />
+        <Home openIndex={openIndex} />
       ) : (
         <>
           <header className="bar" inert={wide}>
@@ -193,8 +229,7 @@ function App() {
             </a>
             <button
               className="outline"
-              ref={ref}
-              onClick={() => setDrawer(true)}
+              onClick={() => openIndex(false)}
               aria-label="فهرست مباحث"
               aria-haspopup="dialog"
             >
@@ -232,7 +267,7 @@ function App() {
                 {fa(done.length)} از {fa(all.length)}
                 <progress max={all.length} value={done.length} />
               </span>
-              <a href={ex ? lesson(block(saved.last?.id ?? '')) : practice()}>
+              <a data-resume={!!ex} href={ex ? lesson(block(saved.last?.id ?? '')) : practice()}>
                 {ex ? <BookOpen /> : <NotebookPen />}
                 {ex ? 'درس‌ها' : 'تمرین‌ها'}
               </a>
@@ -250,51 +285,6 @@ function App() {
               </a>
             ))}
           </nav>
-          {drawer && (
-            <Dialog
-              drawer
-              label="فهرست مباحث"
-              close={() => {
-                setDrawer(false)
-                ref.current?.focus()
-              }}
-            >
-              <h2>{ex ? 'تمرین‌های فرالی' : 'فهرست مباحث'}</h2>
-              {topics.map((t, i) => (
-                <details key={t.id} open={topic === i}>
-                  <summary>
-                    <Glyph i={i} />
-                    {topicNames[i]}
-                  </summary>
-                  {ex
-                    ? exercises
-                        .filter((e) => e.topicId === t.id)
-                        .map((e) => (
-                          <a
-                            key={e.id}
-                            href={practice(e)}
-                            aria-current={question === e ? 'page' : undefined}
-                          >
-                            تمرین {fa(e.number)}
-                            <Difficulty level={e.difficulty} />
-                          </a>
-                        ))
-                    : t.blocks
-                        .filter((b) => !b.parent)
-                        .map((b) => (
-                          <a key={b.id} href={lesson(b)} aria-current={reading === b ? 'page' : undefined}>
-                            {title(b)}
-                            {done.includes(b.id) && <Check aria-label="مطالعه شده" />}
-                          </a>
-                        ))}
-                </details>
-              ))}
-              <a className="switch" href={ex ? lesson(block(saved.last?.id ?? '')) : practice()}>
-                <BookOpen />
-                {ex ? 'درس‌ها' : 'تمرین‌های فرالی'}
-              </a>
-            </Dialog>
-          )}
           {current && target && (
             <Reader
               key={screen.visit}
