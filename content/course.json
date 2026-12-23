@@ -296,6 +296,24 @@
           "forBlockId": "t1-countability-generators"
         },
         {
+          "id": "t1-generators-malik",
+          "title": "مالک: توصیف گروه دوری متناهی، مولدهای حالت نامتناهی و معیار gcd",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 74, "printedPage": 155, "region": "قضیهٔ ۵۰۲۰۴" },
+            { "sourceId": "malik", "pdfPage": 75, "printedPage": 156, "region": "نتایج ۶۰۲۰۴ و ۷۰۲۰۴" },
+            { "sourceId": "malik", "pdfPage": 77, "printedPage": 158, "region": "تمرین حل‌شدهٔ ۳ بخش ۴۰۲۰۱" },
+            { "sourceId": "malik", "pdfPage": 78, "printedPage": 159, "region": "تمرین حل‌شدهٔ ۴ بخش ۴۰۲۰۱" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t1-generators-malik.md",
+          "requires": ["t1-countability-generators"],
+          "relatedIds": [],
+          "forBlockId": "t1-countability-generators"
+        },
+        {
           "id": "t1-fig-modular-walk",
           "title": "شکل تعاملی: ساعت پیمانه‌ای Z_8 و مولدها",
           "kind": "figure",
@@ -360,7 +378,8 @@
           "origin": "book",
           "refs": [
             { "sourceId": "malik", "pdfPage": 75, "printedPage": 156, "region": "قضیهٔ ۸۰۲۰۴ و نتیجهٔ ۹۰۲۰۴" },
-            { "sourceId": "malik", "pdfPage": 76, "printedPage": 157, "region": "قضیهٔ ۱۰۰۲۰۴ و اثبات وجود و یکتایی" }
+            { "sourceId": "malik", "pdfPage": 76, "printedPage": 157, "region": "قضیهٔ ۱۰۰۲۰۴ و اثبات وجود و یکتایی" },
+            { "sourceId": "malik", "pdfPage": 77, "printedPage": 158, "region": "ادامهٔ اثبات قضیهٔ ۱۰۰۲۰۴ و تمرین حل‌شدهٔ ۲" }
           ],
           "review": "approved",
           "visibility": "public",
@@ -407,12 +426,21 @@
         },
         {
           "id": "t2-iso-books",
-          "title": "مقایسه با هرشتاین و مالک: همریختی و یکریختی",
+          "title": "مقایسه با هرشتاین و مالک: همریختی، هسته، یکریختی و قضیهٔ کیلی",
           "kind": "explanation",
           "origin": "book",
           "refs": [
             { "sourceId": "herstein", "pdfPage": 88, "printedPage": 79, "region": "بخش ۵، تعریف همریختی" },
-            { "sourceId": "malik", "pdfPage": 110, "printedPage": 194, "region": "تعریف ۱۳۰۱۰۵، یکریختی" }
+            { "sourceId": "herstein", "pdfPage": 90, "printedPage": 81, "region": "تعریف تکریختی و یکریختی" },
+            { "sourceId": "herstein", "pdfPage": 91, "printedPage": 82, "region": "قضیهٔ ۱.۵.۲ (کیلی) و شهود برچسب‌گذاری مجدد" },
+            { "sourceId": "herstein", "pdfPage": 93, "printedPage": 84, "region": "تعریف هسته، لم ۴.۵.۲ و قضیهٔ ۵.۵.۲" },
+            { "sourceId": "herstein", "pdfPage": 97, "printedPage": 88, "region": "تمرین ۷، معیار یک‌به‌یکی" },
+            { "sourceId": "malik", "pdfPage": 107, "printedPage": 191, "region": "تعریف ۳۰۱۰۵، هسته" },
+            { "sourceId": "malik", "pdfPage": 108, "printedPage": 192, "region": "قضیهٔ ۸۰۱۰۵، معیار یک‌به‌یکی" },
+            { "sourceId": "malik", "pdfPage": 109, "printedPage": 193, "region": "قضیهٔ ۹۰۱۰۵، نرمال بودن هسته" },
+            { "sourceId": "malik", "pdfPage": 110, "printedPage": 194, "region": "تعریف ۱۳۰۱۰۵، یکریختی" },
+            { "sourceId": "malik", "pdfPage": 116, "printedPage": 200, "region": "قضیهٔ ۲۴۰۱۰۵ (کیلی)" },
+            { "sourceId": "malik", "pdfPage": 117, "printedPage": 201, "region": "ادامهٔ اثبات قضیهٔ کیلی" }
           ],
           "review": "approved",
           "visibility": "public",
@@ -459,6 +487,23 @@
           "visibility": "public",
           "body": "topics/t2-zn-iso-corr.md",
           "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-zn-iso-example"
+        },
+        {
+          "id": "t2-zn-iso-malik",
+          "title": "مالک: رده‌بندی گروه‌های دوری، مرتبهٔ ۴ و مرتبهٔ ۶",
+          "kind": "theorem",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 114, "printedPage": 198, "region": "قضیهٔ ۲۰۰۱۰۵ و نتیجهٔ ۲۱۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 115, "printedPage": 199, "region": "قضایای ۲۲۰۱۰۵ و ۲۳۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 116, "printedPage": 200, "region": "ادامهٔ اثبات قضیهٔ ۲۳۰۱۰۵" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-zn-iso-malik.md",
+          "requires": ["t2-zn-iso-example"],
           "relatedIds": [],
           "forBlockId": "t2-zn-iso-example"
         },
@@ -514,7 +559,11 @@
           "origin": "book",
           "refs": [
             { "sourceId": "malik", "pdfPage": 106, "printedPage": 190, "region": "قضیهٔ ۲۰۱۰۵" },
-            { "sourceId": "malik", "pdfPage": 111, "printedPage": 195, "region": "قضیهٔ ۱۴۰۱۰۵" }
+            { "sourceId": "malik", "pdfPage": 111, "printedPage": 195, "region": "قضیهٔ ۱۴۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 112, "printedPage": 196, "region": "ادامهٔ اثبات قضیهٔ ۱۴۰۱۰۵ و مثال ۱۵۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 113, "printedPage": 197, "region": "مثال‌های ۱۷۰۱۰۵، ۱۸۰۱۰۵ و ۱۹۰۱۰۵" },
+            { "sourceId": "malik", "pdfPage": 117, "printedPage": 201, "region": "تمرین حل‌شدهٔ ۴ بخش ۵۰۱۰۱" },
+            { "sourceId": "malik", "pdfPage": 118, "printedPage": 202, "region": "تمرین حل‌شدهٔ ۵ بخش ۵۰۱۰۱" }
           ],
           "review": "approved",
           "visibility": "public",
@@ -548,6 +597,41 @@
           "review": "approved",
           "visibility": "public",
           "body": "topics/t2-aut-corr.md",
+          "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t2-aut-def"
+        },
+        {
+          "id": "t2-aut-books",
+          "title": "مقایسه با مالک و هرشتاین: Aut(G)، خودریختی داخلی و Aut(Z_n) ≅ U_n",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 129, "printedPage": 213, "region": "معرفی Aut(G) و آغاز قضیهٔ ۱۴۰۲۰۵" },
+            { "sourceId": "malik", "pdfPage": 130, "printedPage": 214, "region": "قضایای ۱۴۰۲۰۵ و ۱۵۰۲۰۵" },
+            { "sourceId": "malik", "pdfPage": 131, "printedPage": 215, "region": "قضیهٔ ۱۶۰۲۰۵ (Inn(G) ⊴ Aut(G))" },
+            { "sourceId": "malik", "pdfPage": 134, "printedPage": 218, "region": "تمرین حل‌شدهٔ ۷ بخش ۵۰۲۰۱ (Aut(Z_n) ≅ U_n)" },
+            { "sourceId": "malik", "pdfPage": 160, "printedPage": 246, "region": "تمرین حل‌شدهٔ ۶ بخش ۶۰۱۰۱ (Aut(V_4))" },
+            { "sourceId": "herstein", "pdfPage": 91, "printedPage": 82, "region": "مثال ۹، آغاز خودریختی داخلی" },
+            { "sourceId": "herstein", "pdfPage": 92, "printedPage": 83, "region": "ادامهٔ مثال ۹، خودریختی داخلی" },
+            { "sourceId": "herstein", "pdfPage": 100, "printedPage": 91, "region": "مسائل ۲۶، ۲۸ و ۳۴" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-aut-books.md",
+          "requires": ["t2-aut-def"],
+          "relatedIds": [],
+          "forBlockId": "t2-aut-def"
+        },
+        {
+          "id": "t2-aut-exp",
+          "title": "حل گام‌به‌گام تمرین کلاس صفحهٔ ۹: Aut(Z_12) و Aut(Z_18)",
+          "kind": "explanation",
+          "origin": "authored",
+          "refs": [],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t2-aut-exp.md",
           "requires": [],
           "relatedIds": [],
           "forBlockId": "t2-aut-def"
@@ -590,6 +674,26 @@
           "forBlockId": "t3-ext-def"
         },
         {
+          "id": "t3-ext-books",
+          "title": "مقایسه با مالک و هرشتاین: زیرگروه‌های مؤلفه‌ای و زیرگروه قطری",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 153, "printedPage": null, "region": "آغاز قضیهٔ ۱۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 154, "printedPage": 240, "region": "ادامهٔ صورت و اثبات قضیهٔ ۱۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 155, "printedPage": 241, "region": "اثبات بندهای (i) تا (iii) قضیهٔ ۱۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 120, "printedPage": 204, "region": "تمرین ۱۷ بخش ۵۰۱۰۲" },
+            { "sourceId": "herstein", "pdfPage": 121, "printedPage": 112, "region": "بخش ۹، حاصل‌ضرب مستقیم خارجی" },
+            { "sourceId": "herstein", "pdfPage": 125, "printedPage": 116, "region": "مسائل ۱ و ۳، زیرگروه قطری" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-ext-books.md",
+          "requires": ["t3-ext-def"],
+          "relatedIds": [],
+          "forBlockId": "t3-ext-def"
+        },
+        {
           "id": "t3-zn-zm-thm",
           "title": "قضیه: چه زمانی Z_n × Z_m دوری است؟",
           "kind": "theorem",
@@ -613,6 +717,22 @@
           "visibility": "public",
           "body": "topics/t3-zn-zm-exp.md",
           "requires": [],
+          "relatedIds": [],
+          "forBlockId": "t3-zn-zm-thm"
+        },
+        {
+          "id": "t3-zn-zm-malik",
+          "title": "مالک: دو برهان مکمل برای دوری بودن A × B و تجزیهٔ G",
+          "kind": "proof",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 159, "printedPage": 245, "region": "تمرین حل‌شدهٔ ۴ بخش ۶۰۱۰۱" },
+            { "sourceId": "malik", "pdfPage": 160, "printedPage": 246, "region": "تمرین حل‌شدهٔ ۵ بخش ۶۰۱۰۱" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t3-zn-zm-malik.md",
+          "requires": ["t3-zn-zm-thm"],
           "relatedIds": [],
           "forBlockId": "t3-zn-zm-thm"
         },
@@ -672,9 +792,13 @@
           "refs": [
             { "sourceId": "herstein", "pdfPage": 121, "printedPage": 112, "region": "بخش ۹، حاصل‌ضرب مستقیم خارجی" },
             { "sourceId": "herstein", "pdfPage": 122, "printedPage": 113, "region": "تعریف داخلی و لم ۲.۹.۲" },
+            { "sourceId": "herstein", "pdfPage": 123, "printedPage": 114, "region": "لم ۳.۹.۲ و قضیهٔ ۴.۹.۲" },
+            { "sourceId": "herstein", "pdfPage": 124, "printedPage": 115, "region": "برهان قضیهٔ ۴.۹.۲" },
             { "sourceId": "malik", "pdfPage": 153, "printedPage": null, "region": "بخش ۶۰۱، آغاز فصل" },
             { "sourceId": "malik", "pdfPage": 156, "printedPage": 242, "region": "قضیهٔ ۴۰۱۰۶" },
-            { "sourceId": "malik", "pdfPage": 157, "printedPage": 243, "region": "قضیهٔ ۵۰۱۰۶" }
+            { "sourceId": "malik", "pdfPage": 157, "printedPage": 243, "region": "قضیهٔ ۵۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 158, "printedPage": 244, "region": "پایان اثبات قضیهٔ ۵۰۱۰۶" },
+            { "sourceId": "malik", "pdfPage": 159, "printedPage": 245, "region": "تمرین حل‌شدهٔ ۳ بخش ۶۰۱۰۱" }
           ],
           "review": "approved",
           "visibility": "public",
@@ -734,6 +858,27 @@
           "forBlockId": "t4-coset-def"
         },
         {
+          "id": "t4-coset-books",
+          "title": "مقایسه با مالک و هرشتاین: معیار تساوی هم‌رده‌ها و هم‌رده‌های nZ",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 79, "printedPage": 160, "region": "تعریف ۱۰۳۰۴ و خواص پایه" },
+            { "sourceId": "malik", "pdfPage": 81, "printedPage": 164, "region": "آغاز مثال ۱۰۰۳۰۴" },
+            { "sourceId": "malik", "pdfPage": 82, "printedPage": 165, "region": "ادامهٔ مثال ۱۰۰۳۰۴" },
+            { "sourceId": "malik", "pdfPage": 85, "printedPage": 168, "region": "تمرین حل‌شدهٔ ۱ بخش ۴۰۳۰۱" },
+            { "sourceId": "herstein", "pdfPage": 76, "printedPage": 67, "region": "تعریف رابطهٔ هم‌ارزی" },
+            { "sourceId": "herstein", "pdfPage": 77, "printedPage": 68, "region": "مثال ۳، هم‌رده‌های راست" },
+            { "sourceId": "herstein", "pdfPage": 78, "printedPage": 69, "region": "قضیهٔ ۱.۴.۲، افراز به رده‌های هم‌ارزی" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t4-coset-books.md",
+          "requires": ["t4-coset-def"],
+          "relatedIds": [],
+          "forBlockId": "t4-coset-def"
+        },
+        {
           "id": "t4-coset-card-thm",
           "title": "هم‌اندازه بودن هم‌رده‌ها و تناظر یک‌به‌یک چپ و راست",
           "kind": "theorem",
@@ -781,13 +926,21 @@
         },
         {
           "id": "t4-lagrange-books",
-          "title": "مقایسه با هرشتاین (مرتبهٔ اول) و مالک (لاگرانژ)",
+          "title": "مقایسه با هرشتاین (U_n، اویلر و فرما) و مالک (لاگرانژ و |HK|)",
           "kind": "explanation",
           "origin": "book",
           "refs": [
             { "sourceId": "herstein", "pdfPage": 79, "printedPage": 70, "region": "قضیهٔ ۲.۴.۲ و ۳.۴.۲" },
             { "sourceId": "herstein", "pdfPage": 80, "printedPage": 71, "region": "برهان مرتبهٔ اول و قضایای ۴.۴.۲ و ۵.۴.۲" },
-            { "sourceId": "malik", "pdfPage": 82, "printedPage": 165, "region": "قضیهٔ ۱۱۰۳۰۴" }
+            { "sourceId": "herstein", "pdfPage": 82, "printedPage": 73, "region": "گروه U_n و تابع فی اویلر" },
+            { "sourceId": "herstein", "pdfPage": 83, "printedPage": 74, "region": "قضایای ۷.۴.۲ و ۸.۴.۲ (اویلر) و نتیجهٔ فرما" },
+            { "sourceId": "herstein", "pdfPage": 84, "printedPage": 75, "region": "ادامهٔ قضیهٔ فرما" },
+            { "sourceId": "malik", "pdfPage": 82, "printedPage": 165, "region": "قضیهٔ ۱۱۰۳۰۴" },
+            { "sourceId": "malik", "pdfPage": 83, "printedPage": 166, "region": "نتیجهٔ ۱۳۰۳۰۴ و قضیهٔ ۱۴۰۳۰۴ (فرما)" },
+            { "sourceId": "malik", "pdfPage": 84, "printedPage": 167, "region": "قضیهٔ ۱۵۰۳۰۴ و نتیجهٔ ۱۶۰۳۰۴ (فرمول |HK|)" },
+            { "sourceId": "malik", "pdfPage": 85, "printedPage": 168, "region": "تمرین حل‌شدهٔ ۲ بخش ۴۰۳۰۱" },
+            { "sourceId": "malik", "pdfPage": 86, "printedPage": 169, "region": "تمرین‌های حل‌شدهٔ ۵ و ۶ بخش ۴۰۳۰۱" },
+            { "sourceId": "malik", "pdfPage": 87, "printedPage": 170, "region": "ادامهٔ تمرین ۶ بخش ۴۰۳۰۱" }
           ],
           "review": "approved",
           "visibility": "public",
@@ -872,6 +1025,29 @@
           "forBlockId": "t5-normal-def"
         },
         {
+          "id": "t5-normal-books",
+          "title": "مقایسه با مالک و هرشتاین: اندیس ۲، مرکز، نرمالساز و HK",
+          "kind": "explanation",
+          "origin": "book",
+          "refs": [
+            { "sourceId": "malik", "pdfPage": 91, "printedPage": 174, "region": "تعریف ۱۰۴۰۴ و زیرگروه‌های نرمال بدیهی" },
+            { "sourceId": "malik", "pdfPage": 92, "printedPage": 175, "region": "قضایای ۳۰۴۰۴ و ۴۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 93, "printedPage": 176, "region": "ادامهٔ اثبات قضیهٔ ۴۰۴۰۴ و تذکر HK" },
+            { "sourceId": "malik", "pdfPage": 99, "printedPage": 182, "region": "تمرین‌های حل‌شدهٔ ۱ و ۲ بخش ۴۰۴۰۱" },
+            { "sourceId": "malik", "pdfPage": 100, "printedPage": 183, "region": "ادامهٔ تمرین ۲ (اندیس ۲)" },
+            { "sourceId": "herstein", "pdfPage": 94, "printedPage": 85, "region": "تعریف زیرگروه نرمال" },
+            { "sourceId": "herstein", "pdfPage": 95, "printedPage": 86, "region": "قضیهٔ ۶.۵.۲ و مثال گروه هامیلتونی" },
+            { "sourceId": "herstein", "pdfPage": 96, "printedPage": 87, "region": "مرکز گروه Z(G)" },
+            { "sourceId": "herstein", "pdfPage": 98, "printedPage": 89, "region": "مسائل ۱۲ و ۱۹ (نرمالساز)" }
+          ],
+          "review": "approved",
+          "visibility": "public",
+          "body": "topics/t5-normal-books.md",
+          "requires": ["t5-normal-def"],
+          "relatedIds": [],
+          "forBlockId": "t5-normal-def"
+        },
+        {
           "id": "t5-quotient-def",
           "title": "گروه خارج‌قسمتی، ۴ شرط هم‌ارز نرمال بودن و A_n ⊴ S_n",
           "kind": "definition",
@@ -888,17 +1064,23 @@
         },
         {
           "id": "t5-normal-quotient-books",
-          "title": "مقایسه با هرشتاین (هسته و خوش‌تعریفی) و مالک (بخش ۴۰۴)",
+          "title": "مقایسه با هرشتاین (همریختی طبیعی و شهود هندسی) و مالک (بخش ۴۰۴ و یکریختی اول)",
           "kind": "explanation",
           "origin": "book",
           "refs": [
             { "sourceId": "herstein", "pdfPage": 94, "printedPage": 85, "region": "تعریف زیرگروه نرمال" },
             { "sourceId": "herstein", "pdfPage": 102, "printedPage": 93, "region": "بخش ۶، انگیزهٔ گروه عاملی" },
             { "sourceId": "herstein", "pdfPage": 103, "printedPage": 94, "region": "اثبات خوش‌تعریفی و قضیهٔ ۱.۶.۲" },
-            { "sourceId": "malik", "pdfPage": 91, "printedPage": 174, "region": "تعریف ۱۰۴۰۴ و مثال ۲۰۴۰۴" },
-            { "sourceId": "malik", "pdfPage": 92, "printedPage": 175, "region": "قضایای ۳۰۴۰۴ و ۴۰۴۰۴" },
+            { "sourceId": "herstein", "pdfPage": 104, "printedPage": 95, "region": "قضیهٔ ۲.۶.۲ (همریختی طبیعی)" },
+            { "sourceId": "herstein", "pdfPage": 105, "printedPage": 96, "region": "قضیهٔ ۳.۶.۲ و ضرب زیرمجموعه‌ای هم‌رده‌ها" },
+            { "sourceId": "herstein", "pdfPage": 107, "printedPage": 98, "region": "شهود هندسی و مثال اول" },
+            { "sourceId": "herstein", "pdfPage": 108, "printedPage": 99, "region": "مثال‌های R/Z و C*/S^1" },
             { "sourceId": "malik", "pdfPage": 94, "printedPage": 177, "region": "مثال ۶۰۴۰۴ و قضیهٔ ۷۰۴۰۴" },
-            { "sourceId": "malik", "pdfPage": 95, "printedPage": 178, "region": "تعریف ۸۰۴۰۴ و مثال‌های ۹۰۴۰۴ و ۱۰۰۴۰۴" }
+            { "sourceId": "malik", "pdfPage": 95, "printedPage": 178, "region": "تعریف ۸۰۴۰۴ و مثال‌های ۹۰۴۰۴ و ۱۰۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 96, "printedPage": 179, "region": "مثال‌های ۱۱۰۴۰۴ و ۱۲۰۴۰۴" },
+            { "sourceId": "malik", "pdfPage": 110, "printedPage": 194, "region": "قضیهٔ ۱۲۰۱۰۵ (همریختی طبیعی)" },
+            { "sourceId": "malik", "pdfPage": 122, "printedPage": 206, "region": "قضیهٔ ۲۰۲۰۵ (قضیهٔ اول یکریختی)" },
+            { "sourceId": "malik", "pdfPage": 124, "printedPage": 208, "region": "قضیهٔ ۵۰۲۰۵ (خواص وراثتی)" }
           ],
           "review": "approved",
           "visibility": "public",

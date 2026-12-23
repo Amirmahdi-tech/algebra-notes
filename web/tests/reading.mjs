@@ -105,7 +105,7 @@ try {
     await visit('.exercise')
   }
   console.log('Verified rendered links:', hits.length)
-  assert.equal(hits.length, 119)
+  assert.equal(hits.length, 157)
   assert.deepEqual(rawDollarCodes, [], 'raw $...$ found inside rendered <code> tags')
   await go('lesson/t1-countability-generators', '#t1-countability-generators')
   await page.setViewportSize({ width: 683, height: 420 })

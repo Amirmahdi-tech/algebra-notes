@@ -8,7 +8,7 @@ import { orbit, cyclic, cayley, cosets, lattice, polar, product, vertices } from
 const raw = JSON.parse(readFileSync('../content/course.json', 'utf8')) as Raw
 const data = compile('..', 'pages')
 const blocks = data.topics.flatMap((t) => t.blocks)
-test('publication keeps all 51 unique lessons under 19 roots', () => {
+test('publication keeps all 59 unique lessons under 19 roots', () => {
   assert.deepEqual(
     data.topics.map((t) => t.blocks.filter((b) => !b.parent).length),
     [5, 4, 4, 3, 3],
@@ -16,21 +16,21 @@ test('publication keeps all 51 unique lessons under 19 roots', () => {
   function visit(parent?: string): string[] {
     return blocks.filter((b) => b.parent === parent).flatMap((b) => [b.id, ...visit(b.id)])
   }
-  assert.equal(new Set(visit()).size, 51)
+  assert.equal(new Set(visit()).size, 59)
   assert.equal(blocks.find((b) => b.id === 't1-subgroup-cyclic-corr')?.parent, 't1-subgroup-cyclic-proof')
   assert.equal(blocks.at(-1)?.parent, 't5-coset-op-trap')
-  assert.equal(blocks.filter((b) => b.parts.length === 2).length, 5)
+  assert.equal(blocks.filter((b) => b.parts.length === 2).length, 9)
   assert.equal(blocks.filter((b) => b.kind === 'correction').length, 6)
   assert.equal(data.glossary.length, 19)
   assert.equal(data.glossary.filter((g) => g.source).length, 10)
 })
 test('all reminders, formulae, tables, exercises and printed notes survive', () => {
   const json = JSON.stringify(data)
-  assert.equal(json.match(/data-reminder=/g)?.length, 119)
+  assert.equal(json.match(/data-reminder=/g)?.length, 157)
   assert.equal(json.match(/<table>/g)?.length, 4)
   assert.equal(json.match(/persian-math/g)?.length, 7)
   assert.equal(json.match(/\\text\{[^}]*[\u0600-\u06ff][^}]*\}/g)?.length, 7)
-  assert.equal(json.match(/class=\\"formula\\"/g)?.length, 64)
+  assert.equal(json.match(/class=\\"formula\\"/g)?.length, 80)
   assert.equal(data.exercises.length, 20)
   assert.ok(data.exercises.every((e) => e.hints.length === 2 && e.question && e.analysis && e.solution))
   const book = blocks.find((b) => b.id === 't4-lagrange-books')!
